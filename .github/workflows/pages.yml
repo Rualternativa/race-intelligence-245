@@ -28,7 +28,7 @@ jobs:
       - name: Preparar ficheiros públicos
         run: |
           mkdir -p public/data
-          cp index.html styles.css app.js intel.js live.js manifest.webmanifest sw.js icon-192.png icon-512.png hilux-frente.webp hilux-traseira.webp hilux-dunas.webp hilux-frontal.webp hilux-capa.webp public/
+          cp index.html styles.css app.js intel.js live.js performance.js manifest.webmanifest sw.js icon-192.png icon-512.png hilux-frente.webp hilux-traseira.webp hilux-dunas.webp hilux-frontal.webp hilux-capa.webp public/
           cp data/snapshot.json public/data/
           python -m json.tool public/manifest.webmanifest >/dev/null
           python -m json.tool public/data/snapshot.json >/dev/null
