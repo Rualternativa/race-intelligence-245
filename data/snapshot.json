@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-31T09:01:03+00:00",
+  "updatedAt": "2026-12-31T09:38:01+00:00",
   "stages": [
     {
       "id": "P",
@@ -143,7 +143,7 @@
       "title": "Nuno Sousa e João Ferreira esperam muito público a acompanhar um Dakar “muito duro”",
       "source": "Região de Leiria",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUVN6bUVZZEcxSTFWRzRfMHZONDRMV0xsTi1oU2VGTzdlTzBHbXBzN2RCRjlVRC1ydC1jRXBRdW9LQVVPN08yOHZncHRVdmh0enhPXzhhMU1VdXdvZDB2ZGVwVFBjWTkxUE55Wll4Uk1Rel92bHk1R3JKMTFDTVVyS1F5WHVzQ290cFpYRkV5bXI3NTlrZ3BkN09YX19PZjg0aWZGTUtoZlZEWHE3OXE5SXNPbVlrV3YzUzNRVA?oc=5",
-      "date": "2026-12-23T21:00:31+00:00"
+      "date": "2026-12-23T21:04:22+00:00"
     },
     {
       "title": "Vinte anos depois, Rally Dakar volta a ter cunho português. Comitiva nacional iguala recorde histórico",
@@ -158,43 +158,43 @@
     "route": {
       "state": "ok",
       "url": "https://www.dakar.com/en/overall-route",
-      "checkedAt": "2026-12-31T09:01:03+00:00",
-      "lastSuccess": "2026-12-31T09:01:03+00:00",
+      "checkedAt": "2026-12-31T09:38:02+00:00",
+      "lastSuccess": "2026-12-31T09:38:02+00:00",
       "detail": "Calendário oficial"
     },
     "news": {
       "state": "ok",
       "url": "https://news.google.com/rss/search?q=%22Pedro+Gon%C3%A7alves%22+Dakar+after%3A2026-12-01&hl=pt-PT&gl=PT&ceid=PT%3Apt-150",
-      "checkedAt": "2026-12-31T09:01:04+00:00",
-      "lastSuccess": "2026-12-31T09:01:04+00:00",
+      "checkedAt": "2026-12-31T09:38:02+00:00",
+      "lastSuccess": "2026-12-31T09:38:02+00:00",
       "detail": "2 títulos indexados"
     },
     "officialNews": {
       "state": "ok",
       "url": "https://www.dakar.com/en/news",
-      "checkedAt": "2026-12-31T09:01:04+00:00",
-      "lastSuccess": "2026-12-31T09:01:04+00:00",
+      "checkedAt": "2026-12-31T09:38:02+00:00",
+      "lastSuccess": "2026-12-31T09:38:02+00:00",
       "detail": "8 notícias oficiais"
     },
     "rankings": {
       "state": "ok",
       "url": "https://www.dakar.com/en/rankings",
-      "checkedAt": "2026-12-31T09:01:05+00:00",
-      "lastSuccess": "2026-12-31T09:01:05+00:00",
+      "checkedAt": "2026-12-31T09:38:03+00:00",
+      "lastSuccess": "2026-12-31T09:38:03+00:00",
       "detail": "Antes do prólogo; classificações ainda não publicadas"
     },
     "weather": {
       "state": "ok",
       "url": "https://api.open-meteo.com/v1/forecast",
-      "checkedAt": "2026-12-31T08:32:56+00:00",
-      "lastSuccess": "2026-12-31T08:32:56+00:00",
+      "checkedAt": "2026-12-31T09:38:03+00:00",
+      "lastSuccess": "2026-12-31T09:38:03+00:00",
       "detail": "Previsão para a cidade de chegada, não para a especial"
     },
     "forecast": {
       "state": "ok",
       "url": "https://api.open-meteo.com/v1/forecast",
-      "checkedAt": "2026-12-31T09:01:05+00:00",
-      "lastSuccess": "2026-12-31T09:01:05+00:00",
+      "checkedAt": "2026-12-31T09:38:03+00:00",
+      "lastSuccess": "2026-12-31T09:38:03+00:00",
       "detail": "5 previsões para as próximas etapas"
     }
   },
@@ -252,7 +252,7 @@
     "stage": "P",
     "date": "2027-01-09",
     "city": "Portimão",
-    "observedAt": "2026-12-31T08:32:56+00:00",
+    "observedAt": "2026-12-31T09:38:03+00:00",
     "min": 8.4,
     "max": 16.1,
     "rain": 0.0,
@@ -263,7 +263,7 @@
       "stage": "P",
       "date": "2027-01-09",
       "city": "Portimão",
-      "observedAt": "2026-12-31T08:32:56+00:00",
+      "observedAt": "2026-12-31T09:38:03+00:00",
       "min": 8.4,
       "max": 16.1,
       "rain": 0.0,
@@ -310,5 +310,12 @@
       "wind": 10.6
     }
   ],
-  "dailyAI": null
+  "dailyAI": null,
+  "liveTiming": {
+    "raceCenterUrl": "https://www.dakar.live.worldrallyraidchampionship.com/en/",
+    "checkedAt": "2026-12-31T09:38:03+00:00",
+    "lastSuccess": null,
+    "stages": [],
+    "state": "unconfigured"
+  }
 }
