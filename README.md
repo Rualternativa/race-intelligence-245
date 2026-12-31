@@ -54,3 +54,6 @@ Na preparação da V3.1 passaram 11 testes Python, verificação de IDs HTML, YA
 
 ## Restauro se necessário
 No GitHub, usa o histórico para recuperar a versão anterior dos ficheiros editados (index.html, app.js, styles.css, scripts e workflows). Não elimines os dados, nem o repositório. Executa novamente Publicar GitHub Pages após o restauro. Se já tiveres instalado a PWA, limpa os dados do site/instalação antiga antes de usar uma versão anterior; a V3 usa cache versionada. 
+
+## V4.0
+Ver README-V4.md para instalação incremental, centro de acompanhamento das passagens intermédias e ligação futura de um feed autorizado. O novo painel funciona como ponto de acesso ao Race Center oficial enquanto não houver feed validado.
