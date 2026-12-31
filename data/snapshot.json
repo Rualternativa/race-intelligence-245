@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-31T08:16:43+00:00",
+  "updatedAt": "2026-12-31T08:32:54+00:00",
   "stages": [
     {
       "id": "P",
@@ -158,30 +158,37 @@
     "route": {
       "state": "ok",
       "url": "https://www.dakar.com/en/overall-route",
-      "checkedAt": "2026-12-31T08:16:43+00:00",
-      "lastSuccess": "2026-12-31T08:16:43+00:00",
+      "checkedAt": "2026-12-31T08:32:54+00:00",
+      "lastSuccess": "2026-12-31T08:32:54+00:00",
       "detail": "Calendário oficial"
     },
     "news": {
       "state": "ok",
       "url": "https://news.google.com/rss/search?q=%22Pedro+Gon%C3%A7alves%22+Dakar+after%3A2026-12-01&hl=pt-PT&gl=PT&ceid=PT%3Apt-150",
-      "checkedAt": "2026-12-31T08:16:43+00:00",
-      "lastSuccess": "2026-12-31T08:16:43+00:00",
+      "checkedAt": "2026-12-31T08:32:54+00:00",
+      "lastSuccess": "2026-12-31T08:32:54+00:00",
       "detail": "2 títulos indexados"
     },
     "officialNews": {
       "state": "ok",
       "url": "https://www.dakar.com/en/news",
-      "checkedAt": "2026-12-31T08:16:43+00:00",
-      "lastSuccess": "2026-12-31T08:16:43+00:00",
+      "checkedAt": "2026-12-31T08:32:55+00:00",
+      "lastSuccess": "2026-12-31T08:32:55+00:00",
       "detail": "8 notícias oficiais"
     },
     "rankings": {
       "state": "ok",
       "url": "https://www.dakar.com/en/rankings",
-      "checkedAt": "2026-12-31T08:16:44+00:00",
-      "lastSuccess": "2026-12-31T08:16:44+00:00",
+      "checkedAt": "2026-12-31T08:32:56+00:00",
+      "lastSuccess": "2026-12-31T08:32:56+00:00",
       "detail": "Antes do prólogo; classificações ainda não publicadas"
+    },
+    "weather": {
+      "state": "ok",
+      "url": "https://api.open-meteo.com/v1/forecast",
+      "checkedAt": "2026-12-31T08:32:56+00:00",
+      "lastSuccess": "2026-12-31T08:32:56+00:00",
+      "detail": "Previsão para a cidade de chegada, não para a especial"
     }
   },
   "officialNews": [
@@ -233,5 +240,15 @@
       "date": "2026-10-25T14:00:00+00:00",
       "url": "https://www.dakar.com/en/news/2027/dakar-2027-will-not-take-place-in-saudi-arabia-the-rally-will-return-to-the-kingdom-in-2028-for-its-50th-edition/208356"
     }
-  ]
+  ],
+  "weather": {
+    "stage": "P",
+    "date": "2027-01-09",
+    "city": "Portimão",
+    "observedAt": "2026-12-31T08:32:56+00:00",
+    "min": 8.4,
+    "max": 16.1,
+    "rain": 0.0,
+    "wind": 12.2
+  }
 }
