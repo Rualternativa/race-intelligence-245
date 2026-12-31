@@ -10,6 +10,7 @@ from urllib.parse import urlencode, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from lxml import html
+from live_timing import refresh_live
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "snapshot.json"
@@ -311,6 +312,7 @@ def update():
         if forecast_errors: failed("forecast",WEATHER_URL,"; ".join(forecast_errors))
         else: success("forecast",WEATHER_URL,f"{len(data['forecasts'])} previsões para as próximas etapas")
     except Exception as e: failed("forecast",WEATHER_URL,e); data.setdefault("forecasts",[])
+    data["liveTiming"]=refresh_live(old,data["stages"],os.environ.get("RI_LIVE_FEED_URL",""),os.environ.get("RI_RACE_CENTER_URL",""))
     data["dailyAI"]=ai_digest(data,old,os.environ.get("RI_AI_ENABLED","").lower()=="true",
                                os.environ.get("OPENAI_API_KEY",""),os.environ.get("RI_AI_MODEL") or "gpt-4.1-mini")
     data["sources"]=sources
