@@ -1,5 +1,5 @@
 import unittest
-from update import parse_rankings, parse_route, parse_news, parse_weather, weather_query
+from update import parse_rankings, parse_route, parse_news, parse_weather, weather_query, refresh_forecasts, ai_digest
 
 class Tests(unittest.TestCase):
     def test_explicit_table(self):
@@ -29,4 +29,27 @@ class Tests(unittest.TestCase):
         stage={"id":"P","date":"2027-01-09","route":"PORTIMAO > PORTIMAO"}
         self.assertEqual(parse_weather(raw,stage,"Portimao")["max"],16)
         self.assertTrue(weather_query(stage)[0].startswith("https://api.open-meteo.com/"))
+    def test_forecast_deduplicates_city_requests(self):
+        stages=[{"id":"P","date":"2027-01-09","route":"PORTIMAO > PORTIMAO"},{"id":"1","date":"2027-01-10","route":"PORTIMAO > PORTIMAO"}]
+        raw=b'{"daily":{"time":["2027-01-09","2027-01-10"],"temperature_2m_min":[8,9],"temperature_2m_max":[16,17],"precipitation_sum":[0,1],"wind_speed_10m_max":[12,13]}}'
+        calls=[]
+        result,errors=refresh_forecasts(stages,[],"2027-01-09",lambda url:(calls.append(url),raw)[1])
+        self.assertEqual(len(calls),1)
+        self.assertEqual([x["max"] for x in result],[16,17])
+        self.assertEqual(errors,[])
+    def test_forecast_retains_old_on_failure(self):
+        stage={"id":"P","date":"2027-01-09","route":"PORTIMAO > PORTIMAO"}
+        old={"stage":"P","date":"2027-01-09","observedAt":"2026-01-01T10:00:00+00:00","max":16}
+        def fail(url): raise OSError("test failure")
+        result,errors=refresh_forecasts([stage],[old],"2027-01-09",fail)
+        self.assertEqual(result,[old])
+        self.assertTrue(errors)
+    def test_ai_selection_only(self):
+        data={"results":[{"bib":245,"stage":"1","rank":8,"scope":"Ultimate","type":"stage"},{"bib":245,"stage":"1","rank":9,"scope":"Ultimate","type":"overall","gap":"+00:04:00"}]}
+        def model(payload): return {"output":[{"content":[{"type":"output_text","text":"[1,0]"}]}]}
+        result=ai_digest(data,{},True,"test","test",model)
+        self.assertIn("9.º",result["lines"][0])
+        self.assertIn("8.º",result["lines"][1])
+        self.assertIsNone(ai_digest(data,{},False,"test","test",model))
+        self.assertIsNone(ai_digest(data,{},True,"test","test",lambda p:{"output":[{"content":[{"type":"output_text","text":"[99]"}]}]}))
 if __name__=="__main__": unittest.main()

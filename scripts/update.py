@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refresh the public data snapshot. No API keys, no private group contents."""
 from __future__ import annotations
-import json, os, re, sys, time, unicodedata
+import json, os, re, sys, time, unicodedata, hashlib
 from datetime import datetime, date, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -160,6 +160,85 @@ def read_old():
     try: return json.loads(OUT.read_text())
     except (OSError,ValueError): return {}
 
+def refresh_forecasts(stages, old, day, fetcher=fetch):
+    """Fetch once per city; retain timestamped previous results on failure."""
+    eligible=[s for s in stages if s["date"]>=day and s["id"] not in ("T","R")][:5]
+    previous={str(w["stage"]):w for w in old if isinstance(w,dict) and "stage" in w}
+    forecasts=[]; errors=[]; responses={}
+    for s in eligible:
+        query=weather_query(s)
+        if not query: continue
+        url,city=query
+        prior=previous.get(s["id"])
+        if prior and prior.get("date")!=s["date"]: prior=None
+        if prior:
+            try:
+                if (datetime.now(timezone.utc)-datetime.fromisoformat(prior["observedAt"])).total_seconds()<3600:
+                    forecasts.append(prior);continue
+            except (ValueError,TypeError,KeyError): pass
+        try:
+            if url not in responses:
+                try: responses[url]=fetcher(url)
+                except Exception as e: responses[url]=e
+            raw=responses[url]
+            if isinstance(raw,Exception): raise raw
+            forecasts.append(parse_weather(raw,s,city))
+        except Exception as e:
+            errors.append(f"{s['id']}: {e}")
+            if prior: forecasts.append(prior)
+    return forecasts,errors
+
+def ai_facts(data):
+    rows=[r for r in data.get("results",[]) if r.get("bib",245)==245]
+    if not rows:return None,[]
+    order=lambda r:0 if r["stage"]=="P" else int(r["stage"])
+    latest=max(rows,key=lambda r:(order(r),r["scope"]=="Ultimate"))
+    stage=latest["stage"];scope=latest["scope"]
+    same=[r for r in rows if r["stage"]==stage and r["scope"]==scope]
+    label="Prólogo" if stage=="P" else "Etapa "+stage
+    stage_r=next((r for r in same if r["type"]=="stage"),None)
+    overall=next((r for r in same if r["type"]=="overall"),None)
+    facts=[]
+    if stage_r:facts.append(f"{label}: {stage_r['rank']}.º lugar na etapa ({scope}).")
+    if overall:
+        facts.append(f"{label}: {overall['rank']}.º lugar na geral ({scope}).")
+        prev=[r for r in rows if r["type"]=="overall" and r["scope"]==scope and order(r)<order(overall)]
+        if prev:
+            previous=max(prev,key=order);delta=previous["rank"]-overall["rank"]
+            facts.append(f"Variação da geral face ao último resultado comparável: {delta:+d} posições.")
+    if overall and re.fullmatch(r"\+?\d{1,3}:[0-5]\d:[0-5]\d",overall.get("gap") or ""):
+        facts.append("Diferença para o líder: "+overall["gap"]+".")
+    return stage,facts
+
+def ai_digest(data,old,enabled,key,model,requester=None):
+    """Optional model selects fact IDs; public text can only come from verified facts."""
+    if not enabled or not key:return None
+    stage,facts=ai_facts(data)
+    if not facts:return None
+    signature=hashlib.sha256(json.dumps(facts,ensure_ascii=False).encode()).hexdigest()
+    prior=old.get("dailyAI") or {}
+    if prior.get("signature")==signature:return prior
+    # At most one attempted generation per UTC date, including errors.
+    day=datetime.now(timezone.utc).date().isoformat()
+    if old.get("aiAttemptDate")==day:
+        data["aiAttemptDate"]=day
+        return None
+    data["aiAttemptDate"]=day
+    try:
+        payload={"model":model,"store":False,"max_output_tokens":80,
+          "instructions":"Escolhe até três frases factuais que melhor resumem a prestação de um concorrente Dakar. Devolve APENAS um array JSON de índices inteiros, sem texto extra, pela ordem editorial. Não escrevas novas frases, interpretações ou factos.",
+          "input":json.dumps(dict(enumerate(facts)),ensure_ascii=False)}
+        if requester: response=requester(payload)
+        else:
+            req=Request("https://api.openai.com/v1/responses",data=json.dumps(payload).encode(),
+                        headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"},method="POST")
+            with urlopen(req,timeout=25) as conn:response=json.load(conn)
+        output="".join(c.get("text","") for item in response.get("output",[]) for c in item.get("content",[]) if c.get("type")=="output_text")
+        ids=json.loads(output)
+        if not isinstance(ids,list) or not 1<=len(ids)<=3 or any(type(i) is not int or not 0<=i<len(facts) for i in ids) or len(set(ids))!=len(ids):return None
+        return {"stage":stage,"signature":signature,"generatedAt":now(),"model":model,"lines":[facts[i] for i in ids]}
+    except Exception: return None # never print API keys or provider responses
+
 def update():
     old=read_old(); data={**old,"schema":1,"updatedAt":now()}
     previous=old.get("sources",{}); sources={}
@@ -224,6 +303,16 @@ def update():
     except Exception as e:
         failed("weather",WEATHER_URL,e)
         if (old.get("weather") or {}).get("stage")!= (next_stage or {}).get("id"): data["weather"]=None
+    try:
+        # Seed from the current single-city forecast to avoid duplicate requests.
+        seed=list(old.get("forecasts") or [])
+        if data.get("weather"): seed=[w for w in seed if w.get("stage")!=data["weather"]["stage"]]+[data["weather"]]
+        data["forecasts"], forecast_errors=refresh_forecasts(data["stages"],seed,today)
+        if forecast_errors: failed("forecast",WEATHER_URL,"; ".join(forecast_errors))
+        else: success("forecast",WEATHER_URL,f"{len(data['forecasts'])} previsões para as próximas etapas")
+    except Exception as e: failed("forecast",WEATHER_URL,e); data.setdefault("forecasts",[])
+    data["dailyAI"]=ai_digest(data,old,os.environ.get("RI_AI_ENABLED","").lower()=="true",
+                               os.environ.get("OPENAI_API_KEY",""),os.environ.get("RI_AI_MODEL") or "gpt-4.1-mini")
     data["sources"]=sources
     OUT.parent.mkdir(exist_ok=True)
     tmp=OUT.with_suffix(".tmp"); tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8"); os.replace(tmp,OUT)
