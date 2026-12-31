@@ -1,8 +1,8 @@
-/* Race Intelligence 245 V3.1.0. Cache local public assets only; never cache map tiles. */
-const CACHE="race245-v3.1.0";
+/* Race Intelligence 245 V3.2.0. Cache local public assets only; never cache map tiles. */
+const CACHE="race245-v3.2.0";
 const ROOT=new URL(self.registration.scope);
 const local=p=>new URL(p,ROOT).href;
-const shell=["./","index.html","styles.css?v=3.1.0","app.js?v=3.1.0","intel.js?v=3.1.0","manifest.webmanifest","icon-192.png","icon-512.png","hilux-frente.webp","hilux-traseira.webp","hilux-dunas.webp"].map(local);
+const shell=["./","index.html","styles.css?v=3.2.0","app.js?v=3.2.0","intel.js?v=3.2.0","manifest.webmanifest","icon-192.png","icon-512.png","hilux-frente.webp?v=3.2.0","hilux-traseira.webp?v=3.2.0","hilux-frontal.webp?v=3.2.0","hilux-dunas.webp?v=3.2.0"].map(local);
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("race245-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
