@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11181d"><meta name="description" content="Acompanhamento independente do dorsal 245 no Dakar 2027.">
+<title>Race Intelligence 245 · Dakar 2027</title><link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="topinner"><a class="brand" href="#inicio"><span class="brandmark">245</span><span>RACE<span class="accent">INTELLIGENCE</span><small>DAKAR 2027</small></span></a><nav aria-label="Navegação"><a href="#inicio">Visão geral</a><a href="#etapas">Etapas</a><a href="#noticias">Notícias</a><a href="#fontes">Fontes</a></nav><button id="refresh" class="refresh" type="button" aria-label="Atualizar dados">↻ <span>Atualizar</span></button></div></header>
+<main id="inicio">
+<section class="hero">
+<div class="hero-content"><div class="eyebrow"><span class="dot"></span><span id="race-status">DAKAR 2027</span></div><h1>Pedro Gonçalves<span>Nuno Sousa</span></h1><p class="crew"><span class="flag">🇵🇹</span> SVR <span>·</span> Toyota Hilux T1+ <span>·</span> Ultimate</p><div class="hero-actions"><a class="primary" href="https://www.dakar.com/en/competitor/245" target="_blank" rel="noopener">Perfil oficial ↗</a><a class="ghost" href="https://www.dakar.live.worldrallyraidchampionship.com/en/" target="_blank" rel="noopener">Race Center ↗</a></div></div>
+<div class="hero-art" aria-hidden="true"><div class="big-number">245</div><div class="terrain"></div><div class="hero-caption">PORTUGAL <i></i> MARROCOS</div></div>
+</section>
+<div class="statusline"><span id="freshness" role="status">A carregar dados…</span><span id="clock">09–23 JAN 2027</span></div>
+<section class="metrics" aria-label="Indicadores">
+<article><label>Posição geral</label><strong id="overall">—</strong><small id="overall-note">A aguardar resultados oficiais</small></article>
+<article><label>Posição na etapa</label><strong id="stage-rank">—</strong><small id="stage-note">A aguardar resultados oficiais</small></article>
+<article><label>Etapas no calendário</label><strong id="progress">—</strong><small id="progress-note">Não representa etapas concluídas pelo piloto</small></article>
+<article><label>Diferença para o líder</label><strong id="gap" class="gap">—</strong><small id="gap-note">A aguardar resultados oficiais</small></article>
+</section>
+<div class="main-grid">
+<section class="panel next"><div class="sectionhead"><div><p class="kicker">PERCURSO</p><h2 id="next-title">Próxima etapa</h2></div><span id="next-date" class="pill">—</span></div><h3 id="next-route">A carregar…</h3><div class="next-km"><div><small>Especial</small><strong id="next-special">—</strong></div><div><small>Distância total</small><strong id="next-total">—</strong></div></div><a id="next-link" class="textlink" href="https://www.dakar.com/en/overall-route" target="_blank" rel="noopener">Percurso oficial ↗</a></section>
+<section class="panel result"><div class="sectionhead"><div><p class="kicker">DESEMPENHO</p><h2>Evolução na geral</h2></div><a class="textlink" href="https://www.dakar.com/en/rankings" target="_blank" rel="noopener">Resultados ↗</a></div><div id="chart" class="chart empty"><div class="empty-icon">↗</div><strong>Sem classificações verificadas</strong><p>A evolução será apresentada quando os dados oficiais estiverem disponíveis num formato reconhecido.</p></div><div id="ranking-info" class="footnote"></div></section>
+</div>
+<section id="etapas" class="panel calendar"><div class="sectionhead"><div><p class="kicker">9 — 23 JANEIRO</p><h2>Calendário da prova</h2></div><div class="filters" aria-label="Filtrar etapas"><button class="active" data-filter="all">Todas</button><button data-filter="future">Por decorrer</button><button data-filter="done">Decorridas</button></div></div><div class="table-wrap"><table><thead><tr><th>Etapa</th><th>Data</th><th>Percurso</th><th>Especial</th><th>Pos. etapa</th><th>Pos. geral</th><th><span class="sr">Fonte</span></th></tr></thead><tbody id="stages"></tbody></table></div><div class="footnote">“Decorrida” refere-se ao calendário, não confirma que o dorsal 245 terminou a etapa. As posições incluem a categoria apenas quando identificada pela fonte.</div></section>
+<div class="main-grid lower">
+<section class="panel" id="noticias"><div class="sectionhead"><div><p class="kicker">IMPRENSA</p><h2>Últimas notícias</h2></div><a id="news-link" class="textlink" href="https://news.google.com/" target="_blank" rel="noopener">Mais notícias ↗</a></div><div id="news" class="news-list"><p>A carregar…</p></div><p class="footnote">Títulos do Google Notícias e da organização Dakar; podem incluir referências a outros concorrentes. Abre o artigo para confirmar o contexto.</p></section>
+<section class="panel bulletin"><div class="sectionhead"><div><p class="kicker">PARTILHAR</p><h2>Boletim para WhatsApp</h2></div></div><p class="muted">Resumo gerado a partir dos últimos dados disponíveis, sem inventar resultados.</p><pre id="bulletin" aria-live="polite">A carregar…</pre><div class="share-actions"><button class="darkbutton" id="copy">Copiar boletim</button><button class="outlinebutton" id="share">Partilhar</button></div><p id="share-message" class="footnote" role="status"></p></section>
+</div>
+<section class="panel sources" id="fontes"><div class="sectionhead"><div><p class="kicker">TRANSPARÊNCIA</p><h2>Fontes e atualização</h2></div></div><div id="source-list"></div><div class="footnote">Recolha agendada a cada 15 minutos no GitHub Actions (sem garantia de pontualidade). A página consulta o ficheiro publicado a cada 60 segundos. A integração de classificações depende do formato da organização; em caso de incompatibilidade, consulta o Race Center oficial. Sem acesso a GPS privado ou ao WhatsApp.</div></section>
+<footer><span>RACE INTELLIGENCE 245</span><span>Projeto independente de acompanhamento · Não é uma plataforma oficial da ASO ou da equipa.</span></footer>
+</main></body></html>

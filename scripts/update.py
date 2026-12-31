@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Refresh the public data snapshot. No API keys, no private group contents."""
+from __future__ import annotations
+import json, os, re, sys, time, unicodedata
+from datetime import datetime, date, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from urllib.request import Request, urlopen
+from urllib.parse import urlencode, urljoin, urlsplit
+from xml.etree import ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from lxml import html
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "data" / "snapshot.json"
+BASE = "https://www.dakar.com"
+ROUTE = BASE + "/en/overall-route"
+RANK = BASE + "/en/rankings"
+OFFICIAL_NEWS = BASE + "/en/news"
+PROFILE = BASE + "/en/competitor/245"
+RACE = "https://www.dakar.live.worldrallyraidchampionship.com/en/"
+NEWS = "https://news.google.com/rss/search?" + urlencode({"q": '"Pedro Gonçalves" Dakar after:2026-12-01', "hl": "pt-PT", "gl": "PT", "ceid": "PT:pt-150"})
+BIB = 245
+
+def now(): return datetime.now(timezone.utc).isoformat(timespec="seconds")
+def normalize(s):
+    return " ".join(unicodedata.normalize("NFKD", str(s)).encode("ascii","ignore").decode().lower().split())
+def clean(s): return " ".join(str(s).split())
+def fetch(url):
+    for attempt in range(2):
+        try:
+            req = Request(url, headers={"User-Agent":"RaceIntelligence245/1.0 (public rally results reader)", "Accept":"text/html,application/xml,application/rss+xml,*/*"})
+            with urlopen(req, timeout=16) as r:
+                return r.read(8_000_000)
+        except Exception:
+            if attempt: raise
+            time.sleep(2)
+
+def parse_route(raw):
+    doc = html.fromstring(raw)
+    stages = []
+    for tr in doc.xpath("//table//tr"):
+        cells = [clean(c.text_content()) for c in tr.xpath("./td|./th")]
+        if len(cells) < 4 or not re.fullmatch(r"P|T|R|[1-9]|1[0-2]", cells[0]): continue
+        m = re.search(r"january\s+(\d+),?\s+2027", cells[1], re.I)
+        if not m: continue
+        km = [int(x.replace(" ","").replace(",","")) for x in re.findall(r"([\d, ]+)\s*km", cells[3], re.I)]
+        stage = cells[0]
+        stages.append({"id":stage,"date":f"2027-01-{int(m.group(1)):02d}","route":cells[2],
+                       "kind":{"P":"Prólogo","T":"Transferência","R":"Descanso"}.get(stage,"Etapa "+stage),
+                       "totalKm":km[0] if km else None,"specialKm":km[1] if len(km)>1 else None,
+                       "url": f"{BASE}/en/stage-{0 if stage=='P' else stage}/car" if stage not in ("T","R") else ROUTE})
+    if len(stages)!=15 or len({s['id'] for s in stages})!=15:
+        raise ValueError(f"calendário incompleto: {len(stages)} linhas")
+    return stages
+
+def parse_news(raw):
+    root = ET.fromstring(raw)
+    if root.tag != 'rss' or root.find('channel') is None: raise ValueError("RSS inválido")
+    items=[]; seen=set()
+    for i in root.findall("./channel/item"):
+        title=clean(i.findtext("title","")); source=clean(i.findtext("source","")); link=i.findtext("link","")
+        if not (title and source and urlsplit(link).scheme=="https"): continue
+        title=title.removesuffix(" - "+source)
+        key=normalize(title)
+        if key in seen: continue
+        # The query is broad; avoid homonymous athletes and unrelated headlines.
+        if any(s in key for s in ["wrestling","sporting","futebol","congresso","escritorio"]): continue
+        if not any(s in key for s in ["pedro goncalves","nuno sousa","dakar"]): continue
+        try: d=parsedate_to_datetime(i.findtext("pubDate","")).astimezone(timezone.utc).isoformat()
+        except (ValueError,TypeError): continue
+        if d[:10] < "2026-12-01": continue
+        items.append({"title":title,"source":source,"url":link,"date":d})
+        seen.add(key)
+    return sorted(items,key=lambda i:i["date"],reverse=True)[:25]
+
+def parse_official_news(raw):
+    doc=html.fromstring(raw); items=[]
+    for a in doc.xpath('//a[contains(@href,"/en/news/2027/")][@data-date]'):
+        titles=a.xpath('.//h3')
+        if not titles: continue
+        try: d=datetime.fromtimestamp(int(a.get("data-date")),timezone.utc).isoformat()
+        except (ValueError,TypeError,OverflowError): continue
+        items.append({"title":clean(titles[0].text_content()),"source":"Dakar · oficial","date":d,"url":urljoin(BASE,a.get("href"))})
+    if not items: raise ValueError("notícias oficiais não reconhecidas")
+    return sorted(items,key=lambda i:i["date"],reverse=True)[:8]
+
+def kind_of(s):
+    s=normalize(s)
+    if re.search(r"\b(overall|general|cumulative|scratch|cumulatif)\b",s): return "overall"
+    if re.search(r"\b(stage|etape|special)\b",s): return "stage"
+    return None
+
+def rank_number(value):
+    m=re.fullmatch(r"\s*(\d{1,3})(?:[.º°]|st|nd|rd|th)?\s*",value)
+    return int(m.group(1)) if m else None
+
+def parse_rankings(raw, url, stage_id):
+    """Conservative HTML adapter. Only explicitly labelled result tables; fail closed."""
+    doc=html.fromstring(raw)
+    results=[]
+    for table in doc.xpath("//table"):
+        caption=" ".join(table.xpath("./caption//text()"))
+        heading=table.xpath("preceding::*[self::h2 or self::h3 or self::h4][1]")
+        heading=clean(heading[0].text_content()) if heading else ""
+        label=clean(" ".join([caption,table.get("aria-label",""),heading]))
+        kind=kind_of(label)
+        if not kind: continue
+        ths=table.xpath(".//thead//tr[last()]/th|.//thead//tr[last()]/td")
+        if not ths: ths=table.xpath(".//tr[1]/th")
+        headers=[normalize(c.text_content()) for c in ths]
+        def col(*patterns):
+            return next((i for i,h in enumerate(headers) if any(re.search(p,h) for p in patterns)),None)
+        bib_col=col(r"^(n[°o.]?|#|bib|number|numero|car no\.?|no\.?|n° de course)$",r"^bib ")
+        rank_col=col(r"^(rank|ranking|pos\.?|position|place|rang|classement|class\.)$")
+        driver_col=col(r"driver|pilote|competitor|concurrent|crew")
+        group_col=col(r"category|group|groupe|classe|class$")
+        time_col=col(r"^time$",r"^temps$",r"^total time$",r"^elapsed")
+        gap_col=col(r"^gap",r"^diff",r"^ecart")
+        if bib_col is None or rank_col is None: continue
+        for tr in table.xpath(".//tr[td]"):
+            values=[clean(c.text_content()) for c in tr.xpath("./td")]
+            if len(values)<=max(bib_col,rank_col): continue
+            if rank_number(values[bib_col]) != BIB: continue
+            if driver_col is not None and (len(values)<=driver_col or "goncalves" not in normalize(values[driver_col])): continue
+            pos=rank_number(values[rank_col])
+            if not pos: continue
+            def get(c): return values[c] if c is not None and c<len(values) else None
+            # Explicit category only. A generic Car ranking is not assumed to be Ultimate.
+            scope="Ultimate" if "ultimate" in normalize(label) else "Carros / âmbito não especificado"
+            results.append({"stage":stage_id,"type":kind,"rank":pos,"scope":scope,
+                            "group":get(group_col),"time":get(time_col),"gap":get(gap_col),
+                            "url":url,"label":label,"observedAt":now()})
+    return results
+
+def read_old():
+    try: return json.loads(OUT.read_text())
+    except (OSError,ValueError): return {}
+
+def update():
+    old=read_old(); data={**old,"schema":1,"updatedAt":now()}
+    previous=old.get("sources",{}); sources={}
+    def success(name,url,detail):
+        sources[name]={"state":"ok","url":url,"checkedAt":now(),"lastSuccess":now(),"detail":detail}
+    def failed(name,url,error):
+        sources[name]={"state":"error","url":url,"checkedAt":now(),"lastSuccess":previous.get(name,{}).get("lastSuccess"),"detail":str(error)[:160]}
+    try:
+        data["stages"]=parse_route(fetch(ROUTE)); success("route",ROUTE,"Calendário oficial")
+    except Exception as e: failed("route",ROUTE,e); data.setdefault("stages",[])
+    try:
+        data["news"]=parse_news(fetch(NEWS)); success("news",NEWS,f"{len(data['news'])} títulos indexados")
+    except Exception as e: failed("news",NEWS,e); data.setdefault("news",[])
+    try:
+        data["officialNews"]=parse_official_news(fetch(OFFICIAL_NEWS)); success("officialNews",OFFICIAL_NEWS,f"{len(data['officialNews'])} notícias oficiais")
+    except Exception as e: failed("officialNews",OFFICIAL_NEWS,e); data.setdefault("officialNews",[])
+    # Query only eligible stages; re-check the last two to capture penalties/corrections.
+    today=datetime.now(timezone.utc).date().isoformat()
+    eligible=[s for s in data["stages"] if s["date"]<=today and s["id"] not in ("T","R")]
+    if today > "2027-02-01": eligible=[]
+    history={(r["stage"],r["type"],r["scope"]):r for r in old.get("results",[])}
+    try:
+        public=fetch(RANK); found=[]
+        def one(s): return parse_rankings(fetch(s["url"]),s["url"],s["id"])
+        pending=[s for s in eligible if not any(r["stage"]==s["id"] for r in history.values()) or s in eligible[-2:]]
+        # Limit to 4 requests per run, prioritising current results and then oldest missing.
+        selected=list({s["id"]:s for s in pending[-2:]+pending[:2]}.values())
+        errors=[]
+        if selected:
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                tasks=[(s,pool.submit(one,s)) for s in selected]
+                for s,t in tasks:
+                    try: found.extend(t.result())
+                    except Exception as e: errors.append(f"{s['id']}: {e}")
+        for r in found: history[(r["stage"],r["type"],r["scope"])]=r
+        if errors: failed("rankings",RANK,"; ".join(errors))
+        elif today < "2027-01-09": success("rankings",RANK,"Antes do prólogo; classificações ainda não publicadas")
+        elif today > "2027-02-01": success("rankings",RANK,"Janela de recolha encerrada")
+        else: success("rankings",RANK,"Tabelas oficiais verificadas; sem leitura estruturada nesta consulta" if not found else f"{len(found)} registos reconhecidos")
+        data["rankingsState"]="available" if history else ("pending" if today<"2027-01-09" else "unavailable")
+    except Exception as e:
+        failed("rankings",RANK,e); data["rankingsState"]="available" if history else "unavailable"
+    data["results"]=sorted(history.values(),key=lambda r:(0 if r["stage"]=="P" else int(r["stage"]),r["scope"],r["type"]))
+    data["sources"]=sources
+    OUT.parent.mkdir(exist_ok=True)
+    tmp=OUT.with_suffix(".tmp"); tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8"); os.replace(tmp,OUT)
+    print(json.dumps({k:v["detail"] for k,v in sources.items()},ensure_ascii=False))
+    return data
+
+if __name__=="__main__": update()

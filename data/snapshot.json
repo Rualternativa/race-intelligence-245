@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-30T21:49:36+00:00",
+  "stages": [
+    {
+      "id": "P",
+      "date": "2027-01-09",
+      "route": "PORTIMÃO > PORTIMÃO",
+      "kind": "Prólogo",
+      "totalKm": 312,
+      "specialKm": 23,
+      "url": "https://www.dakar.com/en/stage-0/car"
+    },
+    {
+      "id": "1",
+      "date": "2027-01-10",
+      "route": "PORTIMÃO > PORTIMÃO",
+      "kind": "Etapa 1",
+      "totalKm": 603,
+      "specialKm": 118,
+      "url": "https://www.dakar.com/en/stage-1/car"
+    },
+    {
+      "id": "T",
+      "date": "2027-01-11",
+      "route": "PORTIMÃO > BOUÂRFA",
+      "kind": "Transferência",
+      "totalKm": null,
+      "specialKm": null,
+      "url": "https://www.dakar.com/en/overall-route"
+    },
+    {
+      "id": "2",
+      "date": "2027-01-12",
+      "route": "BOUÂRFA > BOUÂRFA",
+      "kind": "Etapa 2",
+      "totalKm": 505,
+      "specialKm": 368,
+      "url": "https://www.dakar.com/en/stage-2/car"
+    },
+    {
+      "id": "3",
+      "date": "2027-01-13",
+      "route": "BOUÂRFA > BOUÂRFA",
+      "kind": "Etapa 3",
+      "totalKm": 474,
+      "specialKm": 388,
+      "url": "https://www.dakar.com/en/stage-3/car"
+    },
+    {
+      "id": "4",
+      "date": "2027-01-14",
+      "route": "BOUÂRFA > ZAGORA",
+      "kind": "Etapa 4",
+      "totalKm": 736,
+      "specialKm": 486,
+      "url": "https://www.dakar.com/en/stage-4/car"
+    },
+    {
+      "id": "5",
+      "date": "2027-01-15",
+      "route": "ZAGORA > ZAGORA",
+      "kind": "Etapa 5",
+      "totalKm": 552,
+      "specialKm": 375,
+      "url": "https://www.dakar.com/en/stage-5/car"
+    },
+    {
+      "id": "6",
+      "date": "2027-01-16",
+      "route": "ZAGORA > AGADIR",
+      "kind": "Etapa 6",
+      "totalKm": 757,
+      "specialKm": 357,
+      "url": "https://www.dakar.com/en/stage-6/car"
+    },
+    {
+      "id": "R",
+      "date": "2027-01-17",
+      "route": "AGADIR",
+      "kind": "Descanso",
+      "totalKm": null,
+      "specialKm": null,
+      "url": "https://www.dakar.com/en/overall-route"
+    },
+    {
+      "id": "7",
+      "date": "2027-01-18",
+      "route": "AGADIR > SMARA",
+      "kind": "Etapa 7",
+      "totalKm": 809,
+      "specialKm": 498,
+      "url": "https://www.dakar.com/en/stage-7/car"
+    },
+    {
+      "id": "8",
+      "date": "2027-01-19",
+      "route": "SMARA > REFUGE",
+      "kind": "Etapa 8",
+      "totalKm": 502,
+      "specialKm": 349,
+      "url": "https://www.dakar.com/en/stage-8/car"
+    },
+    {
+      "id": "9",
+      "date": "2027-01-20",
+      "route": "REFUGE > SMARA",
+      "kind": "Etapa 9",
+      "totalKm": 599,
+      "specialKm": 379,
+      "url": "https://www.dakar.com/en/stage-9/car"
+    },
+    {
+      "id": "10",
+      "date": "2027-01-21",
+      "route": "SMARA > SMARA",
+      "kind": "Etapa 10",
+      "totalKm": 559,
+      "specialKm": 470,
+      "url": "https://www.dakar.com/en/stage-10/car"
+    },
+    {
+      "id": "11",
+      "date": "2027-01-22",
+      "route": "SMARA > MARRAKECH",
+      "kind": "Etapa 11",
+      "totalKm": 945,
+      "specialKm": 340,
+      "url": "https://www.dakar.com/en/stage-11/car"
+    },
+    {
+      "id": "12",
+      "date": "2027-01-23",
+      "route": "MARRAKECH > MARRAKECH",
+      "kind": "Etapa 12",
+      "totalKm": 241,
+      "specialKm": 66,
+      "url": "https://www.dakar.com/en/stage-12/car"
+    }
+  ],
+  "news": [
+    {
+      "title": "Nuno Sousa e João Ferreira esperam muito público a acompanhar um Dakar “muito duro”",
+      "source": "Região de Leiria",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUVN6bUVZZEcxSTFWRzRfMHZONDRMV0xsTi1oU2VGTzdlTzBHbXBzN2RCRjlVRC1ydC1jRXBRdW9LQVVPN08yOHZncHRVdmh0enhPXzhhMU1VdXdvZDB2ZGVwVFBjWTkxUE55Wll4Uk1Rel92bHk1R3JKMTFDTVVyS1F5WHVzQ290cFpYRkV5bXI3NTlrZ3BkN09YX19PZjg0aWZGTUtoZlZEWHE3OXE5SXNPbVlrV3YzUzNRVA?oc=5",
+      "date": "2026-12-23T21:04:22+00:00"
+    },
+    {
+      "title": "Vinte anos depois, Rally Dakar volta a ter cunho português. Comitiva nacional iguala recorde histórico",
+      "source": "LUSA",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQdEFILUt5LV9CZDRVMHRWOUlYR1hQUHZhRUd5YTZOdDZTZ0gtRWFwM2Y3Z1Zkc1BGNG5OdzUxc1E3TVotOVE5TVZfX0tzcGhNX2g0bWY1cV9jZWRTSDFZLWZNY3U5Nnl1LXo1MzRlNzN4SGNfa1ltY3RZVUdMLTBneU8yc2VxVXlVXzZEY1p0N2RrN2h3X0lyTTRqYzN0ZlF5QkNVQ0hZcmltbFBzNkszU3Nib3MzZUtKRU5wUU5HanVFUlpyUWpmOUt0V0VzaENTZHVEUWwxLTR4UTBIcFh2eUp3?oc=5",
+      "date": "2026-12-19T08:00:00+00:00"
+    }
+  ],
+  "rankingsState": "pending",
+  "results": [],
+  "sources": {
+    "route": {
+      "state": "ok",
+      "url": "https://www.dakar.com/en/overall-route",
+      "checkedAt": "2026-12-30T21:49:38+00:00",
+      "lastSuccess": "2026-12-30T21:49:38+00:00",
+      "detail": "Calendário oficial"
+    },
+    "news": {
+      "state": "ok",
+      "url": "https://news.google.com/rss/search?q=%22Pedro+Gon%C3%A7alves%22+Dakar+after%3A2026-12-01&hl=pt-PT&gl=PT&ceid=PT%3Apt-150",
+      "checkedAt": "2026-12-30T21:49:40+00:00",
+      "lastSuccess": "2026-12-30T21:49:40+00:00",
+      "detail": "2 títulos indexados"
+    },
+    "officialNews": {
+      "state": "ok",
+      "url": "https://www.dakar.com/en/news",
+      "checkedAt": "2026-12-30T21:49:42+00:00",
+      "lastSuccess": "2026-12-30T21:49:42+00:00",
+      "detail": "8 notícias oficiais"
+    },
+    "rankings": {
+      "state": "ok",
+      "url": "https://www.dakar.com/en/rankings",
+      "checkedAt": "2026-12-30T21:49:46+00:00",
+      "lastSuccess": "2026-12-30T21:49:46+00:00",
+      "detail": "Antes do prólogo; classificações ainda não publicadas"
+    }
+  },
+  "officialNews": [
+    {
+      "title": "Dakar Future Mission 1000 - Manufacturers and Ambassadors",
+      "source": "Dakar · oficial",
+      "date": "2026-12-30T13:02:04+00:00",
+      "url": "https://www.dakar.com/en/news/2027/dakar-future-mission-1000-manufacturers-and-ambassadors/210649"
+    },
+    {
+      "title": "Dakar Classic : Dreams in the rear-view mirror",
+      "source": "Dakar · oficial",
+      "date": "2026-12-30T11:15:47+00:00",
+      "url": "https://www.dakar.com/en/news/2027/dakar-classic-dreams-in-the-rear-view-mirror/210646"
+    },
+    {
+      "title": "Challenger-SSV race : A crowded field of contenders",
+      "source": "Dakar · oficial",
+      "date": "2026-12-16T13:57:21+00:00",
+      "url": "https://www.dakar.com/en/news/2027/challenger-ssv-race-a-crowded-field-of-contenders/209354"
+    },
+    {
+      "title": "Truck race, Zala in the spotlight",
+      "source": "Dakar · oficial",
+      "date": "2026-12-10T09:54:40+00:00",
+      "url": "https://www.dakar.com/en/news/2027/truck-race-zala-in-the-spotlight/208435"
+    },
+    {
+      "title": "Defender Rally returns",
+      "source": "Dakar · oficial",
+      "date": "2026-12-02T15:46:26+00:00",
+      "url": "https://www.dakar.com/en/news/2027/defender-rally-returns/208426"
+    },
+    {
+      "title": "Morocco at the Heart of the 49th Edition of the Dakar",
+      "source": "Dakar · oficial",
+      "date": "2026-11-09T19:00:00+00:00",
+      "url": "https://www.dakar.com/en/news/2027/morocco-at-the-heart-of-the-49th-edition-of-the-dakar/208419"
+    },
+    {
+      "title": "Portugal and Morocco to exceptionally host the 49th edition",
+      "source": "Dakar · oficial",
+      "date": "2026-10-30T07:00:00+00:00",
+      "url": "https://www.dakar.com/en/news/2027/portugal-and-morocco-to-exceptionally-host-the-49th-edition/208359"
+    },
+    {
+      "title": "Dakar 2027 will not take place in Saudi Arabia: the rally will return to the Kingdom in 2028 for its 50th edition",
+      "source": "Dakar · oficial",
+      "date": "2026-10-25T14:00:00+00:00",
+      "url": "https://www.dakar.com/en/news/2027/dakar-2027-will-not-take-place-in-saudi-arabia-the-rally-will-return-to-the-kingdom-in-2028-for-its-50th-edition/208356"
+    }
+  ]
+}
