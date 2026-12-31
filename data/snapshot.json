@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-30T21:49:36+00:00",
+  "updatedAt": "2026-12-31T08:16:43+00:00",
   "stages": [
     {
       "id": "P",
@@ -158,29 +158,29 @@
     "route": {
       "state": "ok",
       "url": "https://www.dakar.com/en/overall-route",
-      "checkedAt": "2026-12-30T21:49:38+00:00",
-      "lastSuccess": "2026-12-30T21:49:38+00:00",
+      "checkedAt": "2026-12-31T08:16:43+00:00",
+      "lastSuccess": "2026-12-31T08:16:43+00:00",
       "detail": "Calendário oficial"
     },
     "news": {
       "state": "ok",
       "url": "https://news.google.com/rss/search?q=%22Pedro+Gon%C3%A7alves%22+Dakar+after%3A2026-12-01&hl=pt-PT&gl=PT&ceid=PT%3Apt-150",
-      "checkedAt": "2026-12-30T21:49:40+00:00",
-      "lastSuccess": "2026-12-30T21:49:40+00:00",
+      "checkedAt": "2026-12-31T08:16:43+00:00",
+      "lastSuccess": "2026-12-31T08:16:43+00:00",
       "detail": "2 títulos indexados"
     },
     "officialNews": {
       "state": "ok",
       "url": "https://www.dakar.com/en/news",
-      "checkedAt": "2026-12-30T21:49:42+00:00",
-      "lastSuccess": "2026-12-30T21:49:42+00:00",
+      "checkedAt": "2026-12-31T08:16:43+00:00",
+      "lastSuccess": "2026-12-31T08:16:43+00:00",
       "detail": "8 notícias oficiais"
     },
     "rankings": {
       "state": "ok",
       "url": "https://www.dakar.com/en/rankings",
-      "checkedAt": "2026-12-30T21:49:46+00:00",
-      "lastSuccess": "2026-12-30T21:49:46+00:00",
+      "checkedAt": "2026-12-31T08:16:44+00:00",
+      "lastSuccess": "2026-12-31T08:16:44+00:00",
       "detail": "Antes do prólogo; classificações ainda não publicadas"
     }
   },
