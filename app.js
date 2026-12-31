@@ -25,7 +25,7 @@ const locations=[
 ];
 const norm=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 
-function mostRecent(type){const all=myResults().filter(r=>r.type===type);const ultimate=all.filter(r=>r.scope==="Ultimate");return (ultimate.length?ultimate:all).sort((a,b)=>stageNum(a.stage)-stageNum(b.stage)).at(-1)}
+function mostRecent(type){const all=myResults().filter(r=>r.type===type);return all.sort((a,b)=>stageNum(a.stage)-stageNum(b.stage)||Number(a.scope==="Ultimate")-Number(b.scope==="Ultimate")).at(-1)}
 function resultFor(id,type){const all=myResults().filter(r=>r.stage===id&&r.type===type);return all.find(r=>r.scope==="Ultimate")||all[0]}
 function labelStage(id){return id==="P"?"Prólogo":"Etapa "+id}
 function render(){
@@ -197,6 +197,7 @@ function renderExplorer(next){
  $("explore-date").textContent=fmtDate(stage?.date);$("explore-special").textContent=fmtKm(stage?.specialKm);$("explore-total").textContent=fmtKm(stage?.totalKm);
  $("explore-link").href=safeUrl(stage?.url,"https://www.dakar.com/en/overall-route");
  renderGeographicMap(stage);
+ document.dispatchEvent(new Event("race:stage"));
  if(!geoMap){
   const points=$("map-points");points.replaceChildren();
   for(const [name,lat,lon,x,y] of locations){
@@ -209,10 +210,8 @@ function renderExplorer(next){
 function renderComparison(overall,stage){
  const all=data.results||[],body=$("comparison-rows");body.replaceChildren();
  // Use a single shared stage and category, never compare different scopes.
- const available=all.filter(r=>r.scope==="Ultimate");
- const basis=available.length?available:all;
- const last=[...basis].sort((a,b)=>stageNum(a.stage)-stageNum(b.stage)).at(-1);
- const records=last?basis.filter(r=>r.stage===last.stage&&r.scope===last.scope):[];
+ const last=[...all].sort((a,b)=>stageNum(a.stage)-stageNum(b.stage)||Number(a.scope==="Ultimate")-Number(b.scope==="Ultimate")).at(-1);
+ const records=last?all.filter(r=>r.stage===last.stage&&r.scope===last.scope):[];
  for(const c of crews){
    const tr=elem("tr",null,c.bib===245?"focus-crew":"");const id=elem("td");id.append(link("#"+c.bib,"https://www.dakar.com/en/competitor/"+c.bib,"textlink"));
    const name=elem("td",c.driver);name.append(elem("small",c.nav,"crew-sub"));
@@ -262,7 +261,7 @@ function renderNews(){
 }
 function renderSources(){
  const list=$("source-list");list.replaceChildren();
- for(const [key,name] of [["route","Dakar · percurso oficial"],["rankings","Dakar · classificações oficiais"],["news","Google Notícias · RSS"],["officialNews","Dakar · notícias oficiais"],["weather","Open-Meteo · meteorologia"]]){
+ for(const [key,name] of [["route","Dakar · percurso oficial"],["rankings","Dakar · classificações oficiais"],["news","Google Notícias · RSS"],["officialNews","Dakar · notícias oficiais"],["weather","Open-Meteo · meteorologia"],["forecast","Open-Meteo · próximas etapas"]]){
   const s=data.sources?.[key]; if(!s)continue;
   const row=elem("div",null,"source-row"), left=elem("div"),a=link(name+" ↗",s.url);const title=elem("strong");title.append(a);
   left.append(title,elem("small",s.detail+" · Último sucesso: "+fmtStamp(s.lastSuccess)));
@@ -276,7 +275,7 @@ async function load(){
   const res=await fetch("./data/snapshot.json?t="+Date.now(),{cache:"no-store"});
   if(!res.ok)throw Error("HTTP "+res.status);
   const next=await res.json();if(next.schema!==1||!Array.isArray(next.stages))throw Error("Formato de dados inválido");
-  data=next;render();
+  data=next;render();if(res.headers.get("X-RI-Offline")==="1")$("freshness").textContent="Cópia offline · "+fmtStamp(data.updatedAt);document.dispatchEvent(new Event("race:data"));
  }catch(e){$("freshness").textContent="Não foi possível carregar os dados"+(data?" · a mostrar versão anterior":" · abre através de um servidor HTTP")+".";console.error(e)}
  finally{running=false;$("refresh").disabled=false}
 }

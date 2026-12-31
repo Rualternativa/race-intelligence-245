@@ -1,65 +1,56 @@
-# Race Intelligence 245 — Dakar 2027
+# Race Intelligence 245 · Dakar 2027 — V3.1
+Plataforma independente de acompanhamento público da dupla Pedro Gonçalves / Nuno Sousa (SVR, dorsal 245). Não é uma aplicação oficial da ASO ou da equipa.
 
-Painel de acompanhamento independente de Pedro Gonçalves e Nuno Sousa (SVR, Toyota Hilux T1+, dorsal 245). Interface portuguesa, sem dependências frontend, sem dados fictícios ou chaves de API.
+## Publicação no repositório existente
+O pacote de atualização preserva o ficheiro `data/snapshot.json` que o teu workflow está a manter. Não apagues o repositório, não substituas a pasta `data` e não alteres o endereço GitHub Pages.
+1. Em **Code > Add file > Upload files**, carrega os ficheiros da pasta RAIZ na raiz do repositório. Confirma o commit na branch main.
+2. Entra em `scripts/`, escolhe **Add file > Upload files** e carrega os dois ficheiros da pasta SCRIPTS. Confirma o commit.
+3. Entra em `.github/workflows/`, escolhe **Add file > Upload files** e carrega os dois ficheiros da pasta WORKFLOWS, com os nomes originais. Confirma o commit.
+4. Em **Actions > Atualizar dados Dakar > Run workflow > main > Run workflow**, aguarda o visto verde. Em seguida **Publicar GitHub Pages > Run workflow** se o último deploy ainda não estiver verde.
+5. Abre https://rualternativa.github.io/race-intelligence-245/ e usa Ctrl+F5. Deverás visualizar V3.1 no rodapé, relatório de corrida, previsão meteorológica, mapa, calendário, media e botão Instalar aplicação.
+6. Verifica o modo etapa do mapa, a seleção do relatório, o TXT e CSV (vazios de resultados antes da prova), e o estado das fontes. O botão de instalação deve abrir o diálogo de instruções ou o prompt nativo, consoante o dispositivo.
 
-## Publicar gratuitamente no GitHub Pages
+Se o formulário web do GitHub rejeitar um ficheiro da pasta WORKFLOWS, abre o ficheiro correspondente no GitHub, clica no lápis Edit, substitui apenas o texto pelo conteúdo do ficheiro fornecido e grava com Commit changes. Mantém Settings > Pages > Source: GitHub Actions. Não é necessário criar outro workflow.
+As publicações intermédias durante os carregamentos podem falhar: aguarda os três commits e executa o workflow manualmente no fim.
 
-1. Crie um repositório GitHub (por exemplo `race-intelligence-245`) na sua conta, ramo principal `main`. Para GitHub Pages gratuito use em regra um repositório público.
-2. Descomprima o ZIP. Copie **o conteúdo** da pasta `race-intelligence-245` para a raiz do repositório, incluindo a pasta oculta `.github`. Pode usar GitHub Desktop ou os comandos abaixo.
-3. No repositório vá a **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-4. Em **Settings → Actions → General**, confirme que Actions e as ações oficiais GitHub são permitidas. Os workflows pedem as permissões necessárias; se uma política da organização bloquear a escrita, ajuste-a ou use um repositório próprio.
-5. Na aba **Actions**, execute manualmente `Atualizar dados Dakar` (Run workflow). Depois de terminar, o workflow `Publicar GitHub Pages` é iniciado automaticamente. Também pode executar este último manualmente.
-6. Quando o deploy estiver concluído, o endereço será apresentado em **Settings → Pages**. Normalmente terá o formato `https://UTILIZADOR.github.io/race-intelligence-245/`.
+## Atualização visual V3.1
+Versão completa que substitui o pacote V3.0. Inclui as três imagens WebP fornecidas, sem alterações aos originais: capa fotográfica, destaque da máquina, galeria com ampliação e navegação de teclado, metadados para partilha de link e cache local das fotografias. Confirma com a equipa que tens autorização para publicação pública das imagens; não foi confirmada a autoria, data ou localização das mesmas.
+Se já publicaste a V3.0, é suficiente substituir `index.html`, `styles.css`, `intel.js`, `sw.js`, `README.md` e carregar as três imagens `hilux-*.webp` na raiz; depois substituir `pages.yml` em `.github/workflows`. Os restantes ficheiros não foram alterados. Em caso de dúvida usa o pacote completo.
 
-### Comandos opcionais
-Dentro da pasta descomprimida, depois de criar o repositório vazio:
-```bash
-git init -b main
-git add .
-git commit -m "Race Intelligence 245"
-git remote add origin https://github.com/UTILIZADOR/race-intelligence-245.git
-git push -u origin main
-```
-Substitua UTILIZADOR pelo nome real. O GitHub pode pedir autenticação. Não coloque tokens no repositório.
+## Funcionalidades
+- Atualização automática do calendário, classificações reconhecidas e notícias oficiais/RSS.
+- Classificações e comparação de pilotos portugueses apenas entre registos da mesma etapa e âmbito. Não se estimam posições; o formato dos resultados oficiais terá de ser confirmado quando a corrida começar.
+- Relatório automático por etapa, evolução, diferença para o líder, TXT, CSV, boletim para copiar/partilhar via WhatsApp. Não envia mensagens automaticamente.
+- Mapa Leaflet/OpenStreetMap com pontos de cidades, ligações indicativas, seleção de etapas e fallback esquemático. Não é o traçado da especial nem telemetria. O Race Center oficial é o acesso a posições/tempos públicos em direto; sem API GPS autorizada confirmada.
+- Previsão Open-Meteo para as próximas cinco etapas quando a cidade de chegada e a data estiverem disponíveis; cache de uma hora e aviso de antiguidade. Não serve para decisões de condução, segurança ou logística.
+- Centro multimédia: links oficiais de vídeo, fotografia (podem ter condições próprias) e publicações oficiais recentes. Não são copiadas fotografias/vídeos.
+- PWA instalável via Chrome/Edge ou Safari (Adicionar ao ecrã principal). HTML e dados em cache para leitura offline depois de uma consulta com a aplicação instalada/serviço de cache ativo. Mapas, notícias externas, Race Center e atualizações precisam de ligação. Nenhum tile OpenStreetMap é armazenado offline pelo serviço.
+- Versões nos endereços de CSS/JS para evitar partilha de ficheiros antigos em cache.
 
-## Domínio próprio
+## IA opcional (não necessária)
+O relatório base é automático por regras, sem chamadas pagas e sem chave. Uma edição editorial por IA pode ser ativada através da OpenAI Responses API. O modelo seleciona índices de frases já calculadas; o site apenas mostra as frases exatas selecionadas, nunca texto livre inventado pelo modelo. Só é feita uma tentativa por dia UTC, quando existem resultados e os factos mudaram. Se os factos forem corrigidos no mesmo dia, o digest anterior é ocultado; o relatório factual permanece atualizado. Uma falha do modelo também não interrompe a recolha.
 
-**Opção A — GitHub Pages:** Em Settings → Pages defina o domínio personalizado (ex. `dakar.portalternativa.pt`, apenas uma sugestão). No fornecedor DNS crie um CNAME do subdomínio para `UTILIZADOR.github.io`, sem caminho. Siga as verificações apresentadas no GitHub, valide o domínio e ative HTTPS. Não altere o domínio principal nem os registos de email. Se quiser manter o ficheiro CNAME no projeto, escreva apenas o subdomínio nele.
+Para ativar voluntariamente:
+- Em Settings > Secrets and variables > Actions > Secrets, adiciona o secret de repositório `OPENAI_API_KEY` com uma chave própria. Nunca coloques a chave num ficheiro, num commit, na página ou no WhatsApp.
+- Em Variables, adiciona `RI_AI_ENABLED` com o valor `true`. Opcionalmente `RI_AI_MODEL` (por defeito: `gpt-4.1-mini`).
+- Executa Atualizar dados Dakar. A API tem faturação própria; o plano ChatGPT não inclui necessariamente créditos API. Não é necessária para o projeto. Para desativar, remove a variável ou muda o valor para false.
+Só são enviados para a API pequenos factos desportivos públicos sobre o dorsal 245. Não são enviados dados de WhatsApp, credenciais privadas da equipa, GPS reservado ou telemetria.
 
-**Opção B — servidor / alojamento próprio:** publique `index.html`, `styles.css`, `app.js` e `data/snapshot.json` no diretório público do subdomínio. Mantenha `scripts/` e `requirements.txt` fora do diretório público, mas com a estrutura original do projeto para o atualizador. No servidor, instale Python 3.10+ e lxml (`pip install -r requirements.txt` ou um ambiente virtual). Utilize uma tarefa cron (a cada 15 minutos) que execute `python /caminho/projeto/scripts/update.py` e publique atomicamente o snapshot na pasta pública. Por exemplo:
-```bash
-*/15 * * * * /caminho/venv/bin/python /caminho/projeto/scripts/update.py && cp /caminho/projeto/data/snapshot.json /caminho/publico/data/snapshot.tmp && mv /caminho/publico/data/snapshot.tmp /caminho/publico/data/snapshot.json
-```
-Crie a pasta de destino antes; substitua os caminhos. Em alojamento sem Python/cron, prefira a opção A.
-
-## Teste local
-```bash
-python -m pip install -r requirements.txt
-python scripts/update.py
-python -m http.server 8000
-```
-Abra http://localhost:8000. Não abra index.html diretamente via file://: o browser pode bloquear a leitura de JSON.
-
-## Dados e atualização
-
-- Calendário: https://www.dakar.com/en/overall-route — extração da tabela oficial.
-- Classificações: https://www.dakar.com/en/rankings e páginas oficiais por etapa /en/stage-N/car (incluindo /en/stage-0/car). A página oficial ainda não apresenta resultados ao preparar esta versão. O adaptador procura tabelas HTML com cabeçalhos explícitos e apenas o dorsal 245; não inventa resultados, não presume que a classificação automóvel seja Ultimate. O formato efetivo de janeiro deve ser verificado assim que os resultados sejam publicados. Se existir apenas renderização dinâmica, PDF ou API privada, é necessária uma integração adicional autorizada; nesse caso os links oficiais continuam disponíveis. O Race Center não é consultado por endpoints não documentados.
-- Notícias: RSS de pesquisa pública Google Notícias (Pedro Gonçalves + Dakar, desde dezembro 2026). Mostra título, fonte, data e ligação; não copia artigos. Também são recolhidos títulos e links de https://www.dakar.com/en/news. Uma referência editorial do Autosport é apresentada separadamente. Podem surgir notícias gerais ou omissões do indexador.
-- A atualização automática tenta ocorrer cada 15 minutos durante a prova, conforme disponibilidade do GitHub Actions (agendamentos podem atrasar, ser suspendidos por inatividade ou sofrer limites). O frontend recarrega o JSON local a cada 60 segundos. O botão Atualizar consulta a última versão publicada, não dispara nova recolha nos servidores.
-- Falhas preservam dados anteriormente verificados; o painel informa a hora da recolha e o estado das fontes. O arquivo inicial foi recolhido em 30/12/2026.
-- Os resultados recolhidos são observações e podem ser provisórios, revistos ou incompletos. O boletim é gerado localmente por regras, não por um modelo de IA; não faz análise de performance sem dados validados.
-- Depois de 1 de fevereiro, deixa de consultar as páginas de etapa; desative o workflow agendado após a prova para evitar atividade desnecessária.
-
-## Acesso e privacidade
-O link GitHub Pages é público por padrão; um endereço não divulgado não é autenticação. Se pretender limitar aos membros do grupo WhatsApp, use autenticação real no servidor (por exemplo acesso protegido no alojamento) ou serviço com controlo de acesso. Não guarde dados privados, mensagens, contactos, fotografias não autorizadas ou telemetria privada nesta versão. A aplicação não envia mensagens automáticas e não presta assistência à condução/navegação em competição. Confirme com a organização a autorização de reutilização/integração da informação antes de divulgar amplamente. Existe também um Race Center personalizado disponibilizado pela ASO aos concorrentes: https://competitors.dakar.com/fr/communication/rc-2024.
+## Fontes
+- https://www.dakar.com/en/overall-route
+- https://www.dakar.com/en/rankings
+- https://www.dakar.live.worldrallyraidchampionship.com/en/
+- https://www.dakar.com/en/spectator-zones
+- https://www.dakar.com/en/home-gallery
+- https://www.photosdakar.com/en/
+- https://www.dakar.com/en/mobile-application
+- https://open-meteo.com/
+- https://www.openstreetmap.org/copyright
+- https://competitors.dakar.com/en/communication/rc-2024 — a organização anuncia a possibilidade de Race Centers personalizados para concorrentes; a equipa pode pedir informação e autorização antes de qualquer integração mais profunda.
 
 ## Testes
-```bash
-python -m unittest discover -s scripts -p 'test_*.py'
-```
-Os testes incluem uma tabela sintética expressamente identificada como teste, com casos positivos e negativos. Não demonstram a compatibilidade futura com o site real.
+Executa `python -m unittest discover -s scripts -v` (requer Python e lxml) e `node --check app.js && node --check intel.js && node --check sw.js`.
+Na preparação da V3.1 passaram 11 testes Python, verificação de IDs HTML, YAML/JSON, sintaxe de JavaScript e testes de lógica de frontend com dados pré-prova e resultados sintéticos em memória. Os resultados de teste não estão no snapshot publicado. O navegador local neste ambiente não tinha o executável Chromium disponível; a aparência final, o mapa real, o fluxo PWA offline e a instalação devem ser confirmados no site publicado. Também foram validados os ficheiros gráficos WebP e referências de imagens/galeria da V3.1; a avaliação visual final depende de publicação. O modelo opcional foi testado com uma resposta simulada, não com uma chave real. As classificações do Dakar 2027 ainda não podem ser comprovadas antes da publicação dos resultados.
 
-## Versão 2.0 — atualização de um repositório existente
-Mantenha os workflows atuais e o ficheiro `data/snapshot.json` já publicado. Carregue e substitua na raiz os 3 ficheiros `index.html`, `styles.css`, `app.js` do pacote de atualização. Dentro da pasta `scripts`, substitua `update.py` e, opcionalmente, `test_update.py`. Pode fazer um único commit usando GitHub Desktop ou dois via navegador. Depois execute manualmente **Atualizar dados Dakar** uma vez, aguarde o workflow de publicação e atualize o browser. Não crie outro repositório. O frontend funciona também com o snapshot V1; a previsão e comparação aparecem após a atualização do motor.
-
-O mapa é um esquema interativo de cidades, sem traçado ou GPS; a ligação ao mapa oficial permite visualizar o percurso publicado. A comparação utiliza dorsais 245, 240, 254, 232 e compara posições na mesma etapa/âmbito. O cenário real de tabelas oficiais ainda não pode ser verificado. A previsão Open-Meteo (uso não comercial, conforme termos em https://open-meteo.com/en/terms) é representativa do centro da cidade de chegada, não da especial. Cache de uma hora; até 16 dias, sujeita a alteração. Sem recolha de dados privados. Sem fotografias não autorizadas. A análise resume posições por regras, não atribui causas. A ficha técnica está baseada no perfil oficial https://www.dakar.com/en/competitor/245.
+## Restauro se necessário
+No GitHub, usa o histórico para recuperar a versão anterior dos ficheiros editados (index.html, app.js, styles.css, scripts e workflows). Não elimines os dados, nem o repositório. Executa novamente Publicar GitHub Pages após o restauro. Se já tiveres instalado a PWA, limpa os dados do site/instalação antiga antes de usar uma versão anterior; a V3 usa cache versionada. 
