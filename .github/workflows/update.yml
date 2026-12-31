@@ -17,7 +17,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s scripts -v
       - run: python scripts/update.py
+        env:
+          RI_AI_ENABLED: ${{ vars.RI_AI_ENABLED }}
+          RI_AI_MODEL: ${{ vars.RI_AI_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       - name: Guardar dados
         run: |
           git config user.name "github-actions[bot]"
