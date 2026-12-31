@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-31T10:01:26+00:00",
+  "updatedAt": "2026-12-31T16:32:52+00:00",
   "stages": [
     {
       "id": "P",
@@ -140,12 +140,6 @@
   ],
   "news": [
     {
-      "title": "Nuno Sousa e João Ferreira esperam muito público a acompanhar um Dakar “muito duro”",
-      "source": "Região de Leiria",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUVN6bUVZZEcxSTFWRzRfMHZONDRMV0xsTi1oU2VGTzdlTzBHbXBzN2RCRjlVRC1ydC1jRXBRdW9LQVVPN08yOHZncHRVdmh0enhPXzhhMU1VdXdvZDB2ZGVwVFBjWTkxUE55Wll4Uk1Rel92bHk1R3JKMTFDTVVyS1F5WHVzQ290cFpYRkV5bXI3NTlrZ3BkN09YX19PZjg0aWZGTUtoZlZEWHE3OXE5SXNPbVlrV3YzUzNRVA?oc=5",
-      "date": "2026-12-23T21:00:31+00:00"
-    },
-    {
       "title": "Vinte anos depois, Rally Dakar volta a ter cunho português. Comitiva nacional iguala recorde histórico",
       "source": "LUSA",
       "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQdEFILUt5LV9CZDRVMHRWOUlYR1hQUHZhRUd5YTZOdDZTZ0gtRWFwM2Y3Z1Zkc1BGNG5OdzUxc1E3TVotOVE5TVZfX0tzcGhNX2g0bWY1cV9jZWRTSDFZLWZNY3U5Nnl1LXo1MzRlNzN4SGNfa1ltY3RZVUdMLTBneU8yc2VxVXlVXzZEY1p0N2RrN2h3X0lyTTRqYzN0ZlF5QkNVQ0hZcmltbFBzNkszU3Nib3MzZUtKRU5wUU5HanVFUlpyUWpmOUt0V0VzaENTZHVEUWwxLTR4UTBIcFh2eUp3?oc=5",
@@ -158,47 +152,53 @@
     "route": {
       "state": "ok",
       "url": "https://www.dakar.com/en/overall-route",
-      "checkedAt": "2026-12-31T10:01:26+00:00",
-      "lastSuccess": "2026-12-31T10:01:26+00:00",
+      "checkedAt": "2026-12-31T16:32:52+00:00",
+      "lastSuccess": "2026-12-31T16:32:52+00:00",
       "detail": "Calendário oficial"
     },
     "news": {
       "state": "ok",
       "url": "https://news.google.com/rss/search?q=%22Pedro+Gon%C3%A7alves%22+Dakar+after%3A2026-12-01&hl=pt-PT&gl=PT&ceid=PT%3Apt-150",
-      "checkedAt": "2026-12-31T10:01:26+00:00",
-      "lastSuccess": "2026-12-31T10:01:26+00:00",
-      "detail": "2 títulos indexados"
+      "checkedAt": "2026-12-31T16:32:52+00:00",
+      "lastSuccess": "2026-12-31T16:32:52+00:00",
+      "detail": "1 títulos indexados"
     },
     "officialNews": {
       "state": "ok",
       "url": "https://www.dakar.com/en/news",
-      "checkedAt": "2026-12-31T10:01:27+00:00",
-      "lastSuccess": "2026-12-31T10:01:27+00:00",
+      "checkedAt": "2026-12-31T16:32:53+00:00",
+      "lastSuccess": "2026-12-31T16:32:53+00:00",
       "detail": "8 notícias oficiais"
     },
     "rankings": {
       "state": "ok",
       "url": "https://www.dakar.com/en/rankings",
-      "checkedAt": "2026-12-31T10:01:28+00:00",
-      "lastSuccess": "2026-12-31T10:01:28+00:00",
+      "checkedAt": "2026-12-31T16:32:53+00:00",
+      "lastSuccess": "2026-12-31T16:32:53+00:00",
       "detail": "Antes do prólogo; classificações ainda não publicadas"
     },
     "weather": {
       "state": "ok",
       "url": "https://api.open-meteo.com/v1/forecast",
-      "checkedAt": "2026-12-31T09:38:03+00:00",
-      "lastSuccess": "2026-12-31T09:38:03+00:00",
+      "checkedAt": "2026-12-31T16:32:53+00:00",
+      "lastSuccess": "2026-12-31T16:32:53+00:00",
       "detail": "Previsão para a cidade de chegada, não para a especial"
     },
     "forecast": {
       "state": "ok",
       "url": "https://api.open-meteo.com/v1/forecast",
-      "checkedAt": "2026-12-31T10:01:28+00:00",
-      "lastSuccess": "2026-12-31T10:01:28+00:00",
+      "checkedAt": "2026-12-31T16:32:54+00:00",
+      "lastSuccess": "2026-12-31T16:32:54+00:00",
       "detail": "5 previsões para as próximas etapas"
     }
   },
   "officialNews": [
+    {
+      "title": "Saudi Next Gen : Saudi Arabia’s rising talents shift up a gear",
+      "source": "Dakar · oficial",
+      "date": "2026-12-31T14:35:59+00:00",
+      "url": "https://www.dakar.com/en/news/2027/saudi-next-gen-saudi-arabias-rising-talents-shift-up-a-gear/210706"
+    },
     {
       "title": "Dakar Future Mission 1000 - Manufacturers and Ambassadors",
       "source": "Dakar · oficial",
@@ -240,19 +240,13 @@
       "source": "Dakar · oficial",
       "date": "2026-10-30T07:00:00+00:00",
       "url": "https://www.dakar.com/en/news/2027/portugal-and-morocco-to-exceptionally-host-the-49th-edition/208359"
-    },
-    {
-      "title": "Dakar 2027 will not take place in Saudi Arabia: the rally will return to the Kingdom in 2028 for its 50th edition",
-      "source": "Dakar · oficial",
-      "date": "2026-10-25T14:00:00+00:00",
-      "url": "https://www.dakar.com/en/news/2027/dakar-2027-will-not-take-place-in-saudi-arabia-the-rally-will-return-to-the-kingdom-in-2028-for-its-50th-edition/208356"
     }
   ],
   "weather": {
     "stage": "P",
     "date": "2027-01-09",
     "city": "Portimão",
-    "observedAt": "2026-12-31T09:38:03+00:00",
+    "observedAt": "2026-12-31T16:32:53+00:00",
     "min": 8.4,
     "max": 16.1,
     "rain": 0.0,
@@ -263,7 +257,7 @@
       "stage": "P",
       "date": "2027-01-09",
       "city": "Portimão",
-      "observedAt": "2026-12-31T09:38:03+00:00",
+      "observedAt": "2026-12-31T16:32:53+00:00",
       "min": 8.4,
       "max": 16.1,
       "rain": 0.0,
@@ -273,7 +267,7 @@
       "stage": "1",
       "date": "2027-01-10",
       "city": "Portimão",
-      "observedAt": "2026-12-31T10:01:28+00:00",
+      "observedAt": "2026-12-31T16:32:54+00:00",
       "min": 8.7,
       "max": 16.1,
       "rain": 1.1,
@@ -283,7 +277,7 @@
       "stage": "2",
       "date": "2027-01-12",
       "city": "Bouârfa",
-      "observedAt": "2026-12-31T10:01:28+00:00",
+      "observedAt": "2026-12-31T16:32:54+00:00",
       "min": 3.4,
       "max": 12.4,
       "rain": 0.0,
@@ -293,7 +287,7 @@
       "stage": "3",
       "date": "2027-01-13",
       "city": "Bouârfa",
-      "observedAt": "2026-12-31T10:01:28+00:00",
+      "observedAt": "2026-12-31T16:32:54+00:00",
       "min": -1.1,
       "max": 12.1,
       "rain": 0.0,
@@ -303,7 +297,7 @@
       "stage": "4",
       "date": "2027-01-14",
       "city": "Zagora",
-      "observedAt": "2026-12-31T10:01:28+00:00",
+      "observedAt": "2026-12-31T16:32:54+00:00",
       "min": 5.8,
       "max": 18.4,
       "rain": 0.0,
@@ -313,7 +307,7 @@
   "dailyAI": null,
   "liveTiming": {
     "raceCenterUrl": "https://www.dakar.live.worldrallyraidchampionship.com/en/",
-    "checkedAt": "2026-12-31T10:01:28+00:00",
+    "checkedAt": "2026-12-31T16:32:54+00:00",
     "lastSuccess": null,
     "stages": [],
     "state": "unconfigured"
