@@ -18,6 +18,10 @@
   $("timing-route").textContent=s?s.route.replaceAll(" > "," → "):"Etapa indisponível";
   $("timing-distance").textContent=fmtKm(s?.specialKm);
   const record=timing.stages?.find(x=>x.id===s?.id);
+  const active=record?.activeSpecial,dist=active?active.distanceKm:s?.specialKm;
+  $("timing-distance-label").textContent=active?active.label+" · distância programada":"Especial programada";
+  $("timing-distance").textContent=fmtKm(dist);
+  if(active)$("timing-route").textContent+=" · "+active.label;
   const points=(record?.points||[]).filter(p=>p&&Number.isInteger(p.order)).sort((a,b)=>a.order-b.order);
   const last=points.at(-1);
   const stamp=record?.observedAt;
@@ -32,10 +36,10 @@
   $("timing-rank").title=last?.scope||"";
   $("timing-elapsed").textContent=duration(last?.elapsedSeconds);
   $("timing-gap").textContent=gap(last?.gapSeconds);
-  const hasKm=Number.isFinite(last?.km)&&Number.isFinite(s?.specialKm)&&s.specialKm>0&&last.km<=s.specialKm;
+  const hasKm=Number.isFinite(last?.km)&&Number.isFinite(dist)&&dist>0&&last.km<=dist;
   $("timing-track").hidden=!hasKm;
-  $("timing-progress-fill").style.width=hasKm?(100*last.km/s.specialKm)+"%":"0%";
-  $("timing-progress-label").textContent=hasKm?fmtKm(last.km)+" / "+fmtKm(s.specialKm):"—";
+  $("timing-progress-fill").style.width=hasKm?(100*last.km/dist)+"%":"0%";
+  $("timing-progress-label").textContent=hasKm?fmtKm(last.km)+" / "+fmtKm(dist):"—";
   const list=$("timing-points"),rows=$("timing-rows");list.replaceChildren();rows.replaceChildren();list.hidden=!points.length;
   for(const p of points){
    list.append(elem("span",p.label+(Number.isFinite(p.km)?" · "+fmtKm(p.km):""),"timing-point"));

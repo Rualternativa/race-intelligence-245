@@ -57,3 +57,6 @@ No GitHub, usa o histórico para recuperar a versão anterior dos ficheiros edit
 
 ## V4.0
 Ver README-V4.md para instalação incremental, centro de acompanhamento das passagens intermédias e ligação futura de um feed autorizado. O novo painel funciona como ponto de acesso ao Race Center oficial enquanto não houver feed validado.
+
+## V5.0
+Ver README-V5.md: comparação de tempos Ultimate por especial, adversário selecionável, análise de segmentos e exportação, com compatibilidade do feed anterior.
