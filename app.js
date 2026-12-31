@@ -10,12 +10,19 @@ const safeUrl=(url,fallback)=>{try {const u=new URL(url);if(u.protocol==="https:
 const elem=(tag,text,cls)=>{let n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
 const link=(text,url,cls)=>{let a=elem("a",text,cls);a.href=safeUrl(url,"https://www.dakar.com/en/");a.target="_blank";a.rel="noopener noreferrer";return a};
 let data=null, filter="all", running=false, selectedStage=null;
+let geoMap=null,geoMarkers=[],geoLines=null,geoMode="overview",geoLastKey="",geoAttempted=false;
+
 const myResults=()=> (data.results||[]).filter(r=>(r.bib??245)===245);
 const crews=[{bib:245,driver:"Pedro Gonçalves",nav:"Nuno Sousa",team:"SVR"},
  {bib:240,driver:"João Ferreira",nav:"Filipe Palmeiro",team:"Overdrive Racing"},
  {bib:254,driver:"Maria Luís Gameiro",nav:"Rosa Romero",team:"X-raid Team"},
  {bib:232,driver:"Francisco Barreto",nav:"Carlos Sachs",team:"SVR"}];
-const locations=[["Portimão",36,13],["Bouârfa",81,40],["Zagora",58,56],["Agadir",31,57],["Smara",13,86],["Marrakech",44,42]];
+// Approximate city centres, not bivouac or crew coordinates. Last pair is schematic fallback position.
+const locations=[
+ ["Portimão",37.14,-8.54,36,13],["Bouârfa",32.53,-1.96,81,40],
+ ["Zagora",30.33,-5.84,58,56],["Agadir",30.43,-9.60,31,57],
+ ["Smara",26.74,-11.67,13,86],["Marrakech",31.63,-8.00,44,42]
+];
 const norm=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 
 function mostRecent(type){const all=myResults().filter(r=>r.type===type);const ultimate=all.filter(r=>r.scope==="Ultimate");return (ultimate.length?ultimate:all).sort((a,b)=>stageNum(a.stage)-stageNum(b.stage)).at(-1)}
@@ -75,6 +82,112 @@ function renderMission(next){
    content.append(grid,elem("p",fmtDate(w.date)+" · Previsão de "+fmtStamp(w.observedAt)+(data.sources?.weather?.state==="error"?" · última previsão disponível":""),"footnote"));
  } else content.append(elem("p","Sem previsão verificada para a próxima etapa. A informação surgirá quando estiver disponível.","muted"));
 }
+function selectCity(name){
+ const matching=(data?.stages||[]).filter(s=>norm(s.route).includes(norm(name)));
+ if(!matching.length)return;
+ const i=matching.findIndex(s=>s.id===selectedStage);
+ selectedStage=matching[(i+1)%matching.length].id;
+ renderExplorer(data.stages.find(s=>s.date>=today()));
+}
+function endpoints(stage){
+ // Match exact city names on either side; unknown endpoints remain unknown.
+ return (stage?.route||"").split(">").map(name=>locations.find(loc=>norm(loc[0])===norm(name.trim()))||null);
+}
+function initGeographicMap(){
+ if(geoMap)return true;
+ if(geoAttempted)return false;
+ geoAttempted=true;
+ if(typeof L==="undefined"){
+  $("map-state").textContent="Cartografia indisponível. O esquema e os detalhes das etapas continuam disponíveis.";
+  return false;
+ }
+ try{
+  $("geographic-map").hidden=false;
+  geoMap=L.map("geographic-map",{scrollWheelZoom:false,keyboard:true,zoomControl:true,minZoom:3,maxZoom:18});
+  const tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+    maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    updateWhenIdle:true,keepBuffer:1
+  });
+  let loaded=0,failed=0;
+  tiles.on("loading",()=>{loaded=0;failed=0;$("map-state").textContent="A carregar cartografia…"});
+  tiles.on("tileload",()=>{loaded++});
+  tiles.on("tileerror",()=>{failed++;$("map-state").textContent="Alguns blocos cartográficos não estão disponíveis. As cidades e etapas continuam acessíveis."});
+  tiles.on("load",()=>{
+   $("map-state").textContent=failed?"Cartografia parcialmente indisponível; pode abrir o mapa externo.":"Mapa geográfico · OpenStreetMap";
+   if(!loaded&&failed)$("map-state").textContent="Cartografia indisponível. Utilize a ligação para o mapa externo ou o calendário.";
+  });
+  tiles.addTo(geoMap);
+  L.control.scale({imperial:false,position:"bottomleft"}).addTo(geoMap);
+  geoLines=L.layerGroup().addTo(geoMap);
+  for(const loc of locations){
+   const [name,lat,lon]=loc;
+   const marker=L.marker([lat,lon],{icon:cityIcon(false),title:name,alt:"Ver etapas de "+name,keyboard:true,riseOnHover:true}).addTo(geoMap);
+   marker.bindTooltip(name,{direction:"top",offset:[0,-12],permanent:false,opacity:1});
+   marker.on("click",()=>selectCity(name));
+   geoMarkers.push({loc,marker});
+  }
+  $("schematic-map").hidden=true;
+  $("map-overview").disabled=false;$("map-stage").disabled=false;
+  geoMap.fitBounds(locations.map(loc=>[loc[1],loc[2]]),{padding:[35,35],maxZoom:6,animate:false});
+  return true;
+ }catch(e){
+  if(geoMap){try{geoMap.remove()}catch{}}
+  geoMap=null;geoMarkers=[];geoLines=null;
+  $("geographic-map").hidden=true;$("schematic-map").hidden=false;
+  $("map-overview").disabled=true;$("map-stage").disabled=true;
+  $("map-state").textContent="Não foi possível iniciar o mapa. A seleção de etapas mantém-se disponível.";
+  console.warn("Mapa",e);return false;
+ }
+}
+function cityIcon(active){
+ return L.divIcon({className:"race-city-marker"+(active?" is-active":""),html:'<span></span>',iconSize:active?[26,26]:[20,20],iconAnchor:active?[13,13]:[10,10]});
+}
+function mapFocus(stage){
+ if(!geoMap)return;
+ const known=endpoints(stage).filter(Boolean);
+ const points=(geoMode==="stage"&&known.length?known:locations).map(loc=>[loc[1],loc[2]]);
+ geoMap.invalidateSize({pan:false});
+ if(points.length===1||points.every(p=>p[0]===points[0][0]&&p[1]===points[0][1]))geoMap.setView(points[0],9,{animate:false});
+ else geoMap.fitBounds(points,{padding:[40,40],maxZoom:geoMode==="stage"?9:6,animate:false});
+}
+function renderGeographicMap(stage){
+ if(!initGeographicMap())return;
+ // Data refresh should not reset a user's pan/zoom or recreate layers.
+ const key=[geoMode,stage?.id,stage?.route,(data.stages||[]).map(s=>s.route).join("|")].join("|");
+ if(key===geoLastKey)return;geoLastKey=key;
+ const selected=endpoints(stage),active=new Set(selected.filter(Boolean).map(loc=>loc[0]));
+ geoLines.clearLayers();
+ if(geoMode==="overview"){
+  for(const s of data.stages||[]){
+   const points=endpoints(s);
+   if(points.length!==2||!points[0]||!points[1]||points[0]===points[1])continue;
+   L.polyline(points.map(loc=>[loc[1],loc[2]]),{color:"#677b80",weight:2,opacity:.65,dashArray:"5 7",interactive:false}).addTo(geoLines);
+  }
+ }
+ if(selected.length===2&&selected[0]&&selected[1]&&selected[0]!==selected[1]){
+  L.polyline(selected.map(loc=>[loc[1],loc[2]]),{color:"#b36b20",weight:4,opacity:.95,dashArray:"8 7",interactive:false}).addTo(geoLines);
+ }
+ for(const {loc,marker} of geoMarkers){
+  const yes=active.has(loc[0]);marker.setIcon(cityIcon(yes));marker.setZIndexOffset(yes?500:0);
+  if(yes)marker.openTooltip();else marker.closeTooltip();
+ }
+ $("map-overview").classList.toggle("selected-view",geoMode==="overview");
+ $("map-stage").classList.toggle("selected-view",geoMode==="stage");
+ $("map-overview").setAttribute("aria-pressed",geoMode==="overview");
+ $("map-stage").setAttribute("aria-pressed",geoMode==="stage");
+ const known=selected.filter(Boolean);
+ if(geoMode==="stage"&&known.length===1){
+  const loc=known[0];$("open-osm").href="https://www.openstreetmap.org/#map=9/"+loc[1]+"/"+loc[2];
+ }else $("open-osm").href="https://www.openstreetmap.org/#map=5/32.0/-6.5";
+ if(geoMode==="stage")mapFocus(stage);
+}
+function setMapMode(mode){
+ if(!geoMap)return;
+ geoMode=mode;geoLastKey="";
+ const stage=(data?.stages||[]).find(s=>s.id===selectedStage);
+ renderGeographicMap(stage);
+ if(mode==="overview")mapFocus(stage);
+}
 function renderExplorer(next){
  const items=data.stages||[],sel=$("stage-select");
  if(!selectedStage||!items.some(s=>s.id===selectedStage))selectedStage=next?.id||items.at(-1)?.id;
@@ -83,12 +196,14 @@ function renderExplorer(next){
  $("explore-route").textContent=stage?stage.route.replaceAll(" > "," → "):"—";
  $("explore-date").textContent=fmtDate(stage?.date);$("explore-special").textContent=fmtKm(stage?.specialKm);$("explore-total").textContent=fmtKm(stage?.totalKm);
  $("explore-link").href=safeUrl(stage?.url,"https://www.dakar.com/en/overall-route");
- const points=$("map-points");points.replaceChildren();
- for(const [name,x,y] of locations){
+ renderGeographicMap(stage);
+ if(!geoMap){
+  const points=$("map-points");points.replaceChildren();
+  for(const [name,lat,lon,x,y] of locations){
    const active=norm(stage?.route).includes(norm(name)),b=elem("button",name,"map-point"+(active?" selected":""));
    b.type="button";b.style.left=x+"%";b.style.top=y+"%";b.setAttribute("aria-label","Ver etapa com "+name);
-   b.addEventListener("click",()=>{const matching=items.filter(s=>norm(s.route).includes(norm(name)));const i=matching.findIndex(s=>s.id===selectedStage);selectedStage=matching[(i+1)%matching.length]?.id||selectedStage;renderExplorer(next)});
-   points.append(b);
+   b.addEventListener("click",()=>selectCity(name));points.append(b);
+  }
  }
 }
 function renderComparison(overall,stage){
@@ -166,6 +281,8 @@ async function load(){
  finally{running=false;$("refresh").disabled=false}
 }
 $("refresh").addEventListener("click",load);
+$("map-overview").addEventListener("click",()=>setMapMode("overview"));
+$("map-stage").addEventListener("click",()=>setMapMode("stage"));
 $("stage-select").addEventListener("change",()=>{selectedStage=$("stage-select").value;if(data)renderExplorer(data.stages.find(s=>s.date>=today()))});
 document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",x===b)});if(data)renderStages()}));
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("bulletin").textContent);$("share-message").textContent="Boletim copiado."}catch{$("share-message").textContent="Seleciona o texto do boletim e copia manualmente."}});
