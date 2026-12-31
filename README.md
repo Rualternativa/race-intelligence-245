@@ -58,3 +58,8 @@ O link GitHub Pages é público por padrão; um endereço não divulgado não é
 python -m unittest discover -s scripts -p 'test_*.py'
 ```
 Os testes incluem uma tabela sintética expressamente identificada como teste, com casos positivos e negativos. Não demonstram a compatibilidade futura com o site real.
+
+## Versão 2.0 — atualização de um repositório existente
+Mantenha os workflows atuais e o ficheiro `data/snapshot.json` já publicado. Carregue e substitua na raiz os 3 ficheiros `index.html`, `styles.css`, `app.js` do pacote de atualização. Dentro da pasta `scripts`, substitua `update.py` e, opcionalmente, `test_update.py`. Pode fazer um único commit usando GitHub Desktop ou dois via navegador. Depois execute manualmente **Atualizar dados Dakar** uma vez, aguarde o workflow de publicação e atualize o browser. Não crie outro repositório. O frontend funciona também com o snapshot V1; a previsão e comparação aparecem após a atualização do motor.
+
+O mapa é um esquema interativo de cidades, sem traçado ou GPS; a ligação ao mapa oficial permite visualizar o percurso publicado. A comparação utiliza dorsais 245, 240, 254, 232 e compara posições na mesma etapa/âmbito. O cenário real de tabelas oficiais ainda não pode ser verificado. A previsão Open-Meteo (uso não comercial, conforme termos em https://open-meteo.com/en/terms) é representativa do centro da cidade de chegada, não da especial. Cache de uma hora; até 16 dias, sujeita a alteração. Sem recolha de dados privados. Sem fotografias não autorizadas. A análise resume posições por regras, não atribui causas. A ficha técnica está baseada no perfil oficial https://www.dakar.com/en/competitor/245.

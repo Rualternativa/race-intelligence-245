@@ -21,6 +21,27 @@ PROFILE = BASE + "/en/competitor/245"
 RACE = "https://www.dakar.live.worldrallyraidchampionship.com/en/"
 NEWS = "https://news.google.com/rss/search?" + urlencode({"q": '"Pedro Gonçalves" Dakar after:2026-12-01', "hl": "pt-PT", "gl": "PT", "ceid": "PT:pt-150"})
 BIB = 245
+CREWS = {245:"goncalves", 232:"barreto", 240:"ferreira", 254:"gameiro"}
+WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
+# Approximate city centres, never GPS coordinates of the crew or actual stage route.
+CITIES = {"portimao":(37.14,-8.54,"Portimão"),"bouarfa":(32.53,-1.96,"Bouârfa"),
+          "zagora":(30.33,-5.84,"Zagora"),"agadir":(30.43,-9.60,"Agadir"),
+          "smara":(26.74,-11.67,"Smara"),"marrakech":(31.63,-8.00,"Marraquexe")}
+def weather_query(stage):
+    city=normalize(stage["route"].split(">")[-1])
+    if city not in CITIES: return None
+    lat,lon,name=CITIES[city]
+    return WEATHER_URL+"?"+urlencode({"latitude":lat,"longitude":lon,
+        "daily":"temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max",
+        "timezone":"auto","forecast_days":16}),name
+
+def parse_weather(raw,stage,city):
+    obj=json.loads(raw); daily=obj["daily"]; idx=daily["time"].index(stage["date"])
+    result={"stage":stage["id"],"date":stage["date"],"city":city,"observedAt":now()}
+    for key,source in (("min","temperature_2m_min"),("max","temperature_2m_max"),
+                        ("rain","precipitation_sum"),("wind","wind_speed_10m_max")):
+        v=daily[source][idx]; result[key]=v if isinstance(v,(int,float)) else None
+    return result
 
 def now(): return datetime.now(timezone.utc).isoformat(timespec="seconds")
 def normalize(s):
@@ -95,10 +116,11 @@ def rank_number(value):
     m=re.fullmatch(r"\s*(\d{1,3})(?:[.º°]|st|nd|rd|th)?\s*",value)
     return int(m.group(1)) if m else None
 
-def parse_rankings(raw, url, stage_id):
+def parse_rankings(raw, url, stage_id, crews=None):
     """Conservative HTML adapter. Only explicitly labelled result tables; fail closed."""
     doc=html.fromstring(raw)
     results=[]
+    crews = crews if crews is not None else {BIB:"goncalves"}
     for table in doc.xpath("//table"):
         caption=" ".join(table.xpath("./caption//text()"))
         heading=table.xpath("preceding::*[self::h2 or self::h3 or self::h4][1]")
@@ -121,14 +143,15 @@ def parse_rankings(raw, url, stage_id):
         for tr in table.xpath(".//tr[td]"):
             values=[clean(c.text_content()) for c in tr.xpath("./td")]
             if len(values)<=max(bib_col,rank_col): continue
-            if rank_number(values[bib_col]) != BIB: continue
-            if driver_col is not None and (len(values)<=driver_col or "goncalves" not in normalize(values[driver_col])): continue
+            bib=rank_number(values[bib_col])
+            if bib not in crews: continue
+            if driver_col is not None and (len(values)<=driver_col or crews[bib] not in normalize(values[driver_col])): continue
             pos=rank_number(values[rank_col])
             if not pos: continue
             def get(c): return values[c] if c is not None and c<len(values) else None
             # Explicit category only. A generic Car ranking is not assumed to be Ultimate.
             scope="Ultimate" if "ultimate" in normalize(label) else "Carros / âmbito não especificado"
-            results.append({"stage":stage_id,"type":kind,"rank":pos,"scope":scope,
+            results.append({"bib":bib,"stage":stage_id,"type":kind,"rank":pos,"scope":scope,
                             "group":get(group_col),"time":get(time_col),"gap":get(gap_col),
                             "url":url,"label":label,"observedAt":now()})
     return results
@@ -157,10 +180,10 @@ def update():
     today=datetime.now(timezone.utc).date().isoformat()
     eligible=[s for s in data["stages"] if s["date"]<=today and s["id"] not in ("T","R")]
     if today > "2027-02-01": eligible=[]
-    history={(r["stage"],r["type"],r["scope"]):r for r in old.get("results",[])}
+    history={(r.get("bib",245),r["stage"],r["type"],r["scope"]):r for r in old.get("results",[])}
     try:
         public=fetch(RANK); found=[]
-        def one(s): return parse_rankings(fetch(s["url"]),s["url"],s["id"])
+        def one(s): return parse_rankings(fetch(s["url"]),s["url"],s["id"],CREWS)
         pending=[s for s in eligible if not any(r["stage"]==s["id"] for r in history.values()) or s in eligible[-2:]]
         # Limit to 4 requests per run, prioritising current results and then oldest missing.
         selected=list({s["id"]:s for s in pending[-2:]+pending[:2]}.values())
@@ -171,7 +194,7 @@ def update():
                 for s,t in tasks:
                     try: found.extend(t.result())
                     except Exception as e: errors.append(f"{s['id']}: {e}")
-        for r in found: history[(r["stage"],r["type"],r["scope"])]=r
+        for r in found: history[(r.get("bib",245),r["stage"],r["type"],r["scope"])]=r
         if errors: failed("rankings",RANK,"; ".join(errors))
         elif today < "2027-01-09": success("rankings",RANK,"Antes do prólogo; classificações ainda não publicadas")
         elif today > "2027-02-01": success("rankings",RANK,"Janela de recolha encerrada")
@@ -180,6 +203,27 @@ def update():
     except Exception as e:
         failed("rankings",RANK,e); data["rankingsState"]="available" if history else "unavailable"
     data["results"]=sorted(history.values(),key=lambda r:(0 if r["stage"]=="P" else int(r["stage"]),r["scope"],r["type"]))
+    next_stage=next((s for s in data["stages"] if s["date"]>=today),None)
+    try:
+        query=weather_query(next_stage) if next_stage else None
+        if query:
+            url,city=query
+            old_weather=old.get("weather") or {}
+            # Cache forecasts for one hour.
+            old_stamp=old_weather.get("observedAt")
+            recent=old_stamp and (datetime.now(timezone.utc)-datetime.fromisoformat(old_stamp)).total_seconds()<3600
+            if recent and old_weather.get("stage")==next_stage["id"] and old_weather.get("date")==next_stage["date"]:
+                data["weather"]=old_weather
+                sources["weather"]=previous.get("weather",{"state":"ok","url":WEATHER_URL,"detail":"Previsão em cache","lastSuccess":old_stamp,"checkedAt":now()})
+            else:
+                data["weather"]=parse_weather(fetch(url),next_stage,city)
+                success("weather",WEATHER_URL,"Previsão para a cidade de chegada, não para a especial")
+        else:
+            data["weather"]=None
+            success("weather",WEATHER_URL,"Sem previsão aplicável à próxima etapa")
+    except Exception as e:
+        failed("weather",WEATHER_URL,e)
+        if (old.get("weather") or {}).get("stage")!= (next_stage or {}).get("id"): data["weather"]=None
     data["sources"]=sources
     OUT.parent.mkdir(exist_ok=True)
     tmp=OUT.with_suffix(".tmp"); tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8"); os.replace(tmp,OUT)
