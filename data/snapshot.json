@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2027-01-01T02:55:18+00:00",
+  "updatedAt": "2027-01-01T10:55:44+00:00",
   "stages": [
     {
       "id": "P",
@@ -158,43 +158,43 @@
     "route": {
       "state": "ok",
       "url": "https://www.dakar.com/en/overall-route",
-      "checkedAt": "2027-01-01T02:55:19+00:00",
-      "lastSuccess": "2027-01-01T02:55:19+00:00",
+      "checkedAt": "2027-01-01T10:55:44+00:00",
+      "lastSuccess": "2027-01-01T10:55:44+00:00",
       "detail": "Calendário oficial"
     },
     "news": {
       "state": "ok",
       "url": "https://news.google.com/rss/search?q=%22Pedro+Gon%C3%A7alves%22+Dakar+after%3A2026-12-01&hl=pt-PT&gl=PT&ceid=PT%3Apt-150",
-      "checkedAt": "2027-01-01T02:55:19+00:00",
-      "lastSuccess": "2027-01-01T02:55:19+00:00",
+      "checkedAt": "2027-01-01T10:55:44+00:00",
+      "lastSuccess": "2027-01-01T10:55:44+00:00",
       "detail": "2 títulos indexados"
     },
     "officialNews": {
       "state": "ok",
       "url": "https://www.dakar.com/en/news",
-      "checkedAt": "2027-01-01T02:55:20+00:00",
-      "lastSuccess": "2027-01-01T02:55:20+00:00",
+      "checkedAt": "2027-01-01T10:55:45+00:00",
+      "lastSuccess": "2027-01-01T10:55:45+00:00",
       "detail": "8 notícias oficiais"
     },
     "rankings": {
       "state": "ok",
       "url": "https://www.dakar.com/en/rankings",
-      "checkedAt": "2027-01-01T02:55:20+00:00",
-      "lastSuccess": "2027-01-01T02:55:20+00:00",
+      "checkedAt": "2027-01-01T10:55:46+00:00",
+      "lastSuccess": "2027-01-01T10:55:46+00:00",
       "detail": "Antes do prólogo; classificações ainda não publicadas"
     },
     "weather": {
       "state": "ok",
       "url": "https://api.open-meteo.com/v1/forecast",
-      "checkedAt": "2027-01-01T02:55:20+00:00",
-      "lastSuccess": "2027-01-01T02:55:20+00:00",
+      "checkedAt": "2027-01-01T10:55:46+00:00",
+      "lastSuccess": "2027-01-01T10:55:46+00:00",
       "detail": "Previsão para a cidade de chegada, não para a especial"
     },
     "forecast": {
       "state": "ok",
       "url": "https://api.open-meteo.com/v1/forecast",
-      "checkedAt": "2027-01-01T02:55:21+00:00",
-      "lastSuccess": "2027-01-01T02:55:21+00:00",
+      "checkedAt": "2027-01-01T10:55:46+00:00",
+      "lastSuccess": "2027-01-01T10:55:46+00:00",
       "detail": "5 previsões para as próximas etapas"
     }
   },
@@ -252,30 +252,30 @@
     "stage": "P",
     "date": "2027-01-09",
     "city": "Portimão",
-    "observedAt": "2027-01-01T02:55:20+00:00",
-    "min": 10.4,
-    "max": 16.1,
+    "observedAt": "2027-01-01T10:55:46+00:00",
+    "min": 7.0,
+    "max": 14.6,
     "rain": 0.0,
-    "wind": 14.4
+    "wind": 7.0
   },
   "forecasts": [
     {
       "stage": "P",
       "date": "2027-01-09",
       "city": "Portimão",
-      "observedAt": "2027-01-01T02:55:20+00:00",
-      "min": 10.4,
-      "max": 16.1,
+      "observedAt": "2027-01-01T10:55:46+00:00",
+      "min": 7.0,
+      "max": 14.6,
       "rain": 0.0,
-      "wind": 14.4
+      "wind": 7.0
     },
     {
       "stage": "1",
       "date": "2027-01-10",
       "city": "Portimão",
-      "observedAt": "2027-01-01T02:55:21+00:00",
-      "min": 8.2,
-      "max": 16.1,
+      "observedAt": "2027-01-01T10:55:46+00:00",
+      "min": 7.5,
+      "max": 15.7,
       "rain": 0.0,
       "wind": 11.4
     },
@@ -283,37 +283,37 @@
       "stage": "2",
       "date": "2027-01-12",
       "city": "Bouârfa",
-      "observedAt": "2027-01-01T02:55:21+00:00",
-      "min": 1.9,
-      "max": 15.2,
+      "observedAt": "2027-01-01T10:55:46+00:00",
+      "min": 5.4,
+      "max": 15.8,
       "rain": 0.0,
-      "wind": 20.7
+      "wind": 7.8
     },
     {
       "stage": "3",
       "date": "2027-01-13",
       "city": "Bouârfa",
-      "observedAt": "2027-01-01T02:55:21+00:00",
-      "min": 2.4,
-      "max": 12.0,
+      "observedAt": "2027-01-01T10:55:46+00:00",
+      "min": 5.8,
+      "max": 17.8,
       "rain": 0.0,
-      "wind": 16.1
+      "wind": 18.0
     },
     {
       "stage": "4",
       "date": "2027-01-14",
       "city": "Zagora",
-      "observedAt": "2027-01-01T02:55:21+00:00",
-      "min": 5.9,
-      "max": 17.1,
+      "observedAt": "2027-01-01T10:55:46+00:00",
+      "min": 12.3,
+      "max": 24.6,
       "rain": 0.0,
-      "wind": 12.2
+      "wind": 17.2
     }
   ],
   "dailyAI": null,
   "liveTiming": {
     "raceCenterUrl": "https://www.dakar.live.worldrallyraidchampionship.com/en/",
-    "checkedAt": "2027-01-01T02:55:21+00:00",
+    "checkedAt": "2027-01-01T10:55:46+00:00",
     "lastSuccess": null,
     "stages": [],
     "state": "unconfigured"
