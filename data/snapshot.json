@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updatedAt": "2027-01-01T18:50:12+00:00",
+  "updatedAt": "2027-01-02T00:23:35+00:00",
   "stages": [
     {
       "id": "P",
@@ -146,6 +146,12 @@
       "date": "2026-12-19T08:00:00+00:00"
     },
     {
+      "title": "Pedro Gonçalves estreia-se na Ultimate com um Toyota de cerca de 2.000 kg",
+      "source": "Auto Gear",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1UZ0RCeHo0T3Rscm5xVFNtbTVYdUlKaXd6U0lRWVZzNF9Jb0N3akIzWkw2U1RwcDNUeHVqcGhsQmlUSXY4Q1UtbzJ5NzRGVWhsY0JnWjE0aGJ5TFBfdC1XM0EtcHFjWGRhSHdINWVWLW8?oc=5",
+      "date": "2026-12-18T08:00:00+00:00"
+    },
+    {
       "title": "João Ferreira muda-se para a Overdrive Racing a caminho do Dakar'2027",
       "source": "O Jogo",
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPR2YyWUlLMjU1eDBEWTJ3SGlUUlRjejhfNjlvQ0kwSHVqMG1ueUV6S0l3X0ZPSVpSSEVWZ09jT3B3bV9xaG1MNnZITFc1RjBISnBVb3o5eTZqYmpCb3Y2VnpRN2tkWlJseEhjOUlaYjJPRGRoRGZIS1M2N2ViMVpEZmZKaThrRWJhQUlRT21QTmdOeUNpQjZFVnhvQ2lIellWUDZGVkU2VHV4aGFrLW9oQ2tiTTJBdlk0?oc=5",
@@ -158,43 +164,43 @@
     "route": {
       "state": "ok",
       "url": "https://www.dakar.com/en/overall-route",
-      "checkedAt": "2027-01-01T18:50:12+00:00",
-      "lastSuccess": "2027-01-01T18:50:12+00:00",
+      "checkedAt": "2027-01-02T00:23:35+00:00",
+      "lastSuccess": "2027-01-02T00:23:35+00:00",
       "detail": "Calendário oficial"
     },
     "news": {
       "state": "ok",
       "url": "https://news.google.com/rss/search?q=%22Pedro+Gon%C3%A7alves%22+Dakar+after%3A2026-12-01&hl=pt-PT&gl=PT&ceid=PT%3Apt-150",
-      "checkedAt": "2027-01-01T18:50:12+00:00",
-      "lastSuccess": "2027-01-01T18:50:12+00:00",
-      "detail": "2 títulos indexados"
+      "checkedAt": "2027-01-02T00:23:36+00:00",
+      "lastSuccess": "2027-01-02T00:23:36+00:00",
+      "detail": "3 títulos indexados"
     },
     "officialNews": {
       "state": "ok",
       "url": "https://www.dakar.com/en/news",
-      "checkedAt": "2027-01-01T18:50:12+00:00",
-      "lastSuccess": "2027-01-01T18:50:12+00:00",
+      "checkedAt": "2027-01-02T00:23:36+00:00",
+      "lastSuccess": "2027-01-02T00:23:36+00:00",
       "detail": "8 notícias oficiais"
     },
     "rankings": {
       "state": "ok",
       "url": "https://www.dakar.com/en/rankings",
-      "checkedAt": "2027-01-01T18:50:13+00:00",
-      "lastSuccess": "2027-01-01T18:50:13+00:00",
+      "checkedAt": "2027-01-02T00:23:36+00:00",
+      "lastSuccess": "2027-01-02T00:23:36+00:00",
       "detail": "Antes do prólogo; classificações ainda não publicadas"
     },
     "weather": {
       "state": "ok",
       "url": "https://api.open-meteo.com/v1/forecast",
-      "checkedAt": "2027-01-01T18:50:13+00:00",
-      "lastSuccess": "2027-01-01T18:50:13+00:00",
+      "checkedAt": "2027-01-02T00:23:43+00:00",
+      "lastSuccess": "2027-01-02T00:23:43+00:00",
       "detail": "Previsão para a cidade de chegada, não para a especial"
     },
     "forecast": {
       "state": "ok",
       "url": "https://api.open-meteo.com/v1/forecast",
-      "checkedAt": "2027-01-01T18:50:13+00:00",
-      "lastSuccess": "2027-01-01T18:50:13+00:00",
+      "checkedAt": "2027-01-02T00:23:48+00:00",
+      "lastSuccess": "2027-01-02T00:23:48+00:00",
       "detail": "5 previsões para as próximas etapas"
     }
   },
@@ -252,68 +258,68 @@
     "stage": "P",
     "date": "2027-01-09",
     "city": "Portimão",
-    "observedAt": "2027-01-01T18:50:13+00:00",
+    "observedAt": "2027-01-02T00:23:43+00:00",
     "min": 9.6,
-    "max": 14.6,
+    "max": 16.5,
     "rain": 0.0,
-    "wind": 7.0
+    "wind": 7.1
   },
   "forecasts": [
     {
       "stage": "P",
       "date": "2027-01-09",
       "city": "Portimão",
-      "observedAt": "2027-01-01T18:50:13+00:00",
+      "observedAt": "2027-01-02T00:23:43+00:00",
       "min": 9.6,
-      "max": 14.6,
+      "max": 16.5,
       "rain": 0.0,
-      "wind": 7.0
+      "wind": 7.1
     },
     {
       "stage": "1",
       "date": "2027-01-10",
       "city": "Portimão",
-      "observedAt": "2027-01-01T18:50:13+00:00",
+      "observedAt": "2027-01-02T00:23:48+00:00",
       "min": 11.2,
-      "max": 15.7,
+      "max": 15.8,
       "rain": 0.0,
-      "wind": 11.4
+      "wind": 14.5
     },
     {
       "stage": "2",
       "date": "2027-01-12",
       "city": "Bouârfa",
-      "observedAt": "2027-01-01T18:50:13+00:00",
-      "min": 5.4,
-      "max": 15.8,
+      "observedAt": "2027-01-02T00:23:48+00:00",
+      "min": 3.1,
+      "max": 14.7,
       "rain": 0.0,
-      "wind": 7.8
+      "wind": 8.2
     },
     {
       "stage": "3",
       "date": "2027-01-13",
       "city": "Bouârfa",
-      "observedAt": "2027-01-01T18:50:13+00:00",
-      "min": 5.8,
-      "max": 17.8,
+      "observedAt": "2027-01-02T00:23:48+00:00",
+      "min": 4.6,
+      "max": 15.5,
       "rain": 0.0,
-      "wind": 18.0
+      "wind": 9.8
     },
     {
       "stage": "4",
       "date": "2027-01-14",
       "city": "Zagora",
-      "observedAt": "2027-01-01T18:50:13+00:00",
-      "min": 12.3,
-      "max": 24.6,
+      "observedAt": "2027-01-02T00:23:48+00:00",
+      "min": 7.4,
+      "max": 21.7,
       "rain": 0.0,
-      "wind": 17.2
+      "wind": 8.2
     }
   ],
   "dailyAI": null,
   "liveTiming": {
     "raceCenterUrl": "https://www.dakar.live.worldrallyraidchampionship.com/en/",
-    "checkedAt": "2027-01-01T18:50:13+00:00",
+    "checkedAt": "2027-01-02T00:23:48+00:00",
     "lastSuccess": null,
     "stages": [],
     "state": "unconfigured"
